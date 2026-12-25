@@ -5,10 +5,11 @@ const GAMES = [
     rom: "game.gba",
     cover: "this-fool.jpg",
     controls: [
-      { btn: "D-PAD / ARROWS", desc: "MOVE" },
-      { btn: "A / X KEY", desc: "DASH" },
-      { btn: "B / Z KEY", desc: "ROSE ATTACK" },
-      { btn: "START / ENTER", desc: "START & PAUSE" }
+      { type: "dpad", desc: "MOVE" },
+      { btn: "A / X", desc: "DASH" },
+      { btn: "B / Z", desc: "ROSE ATTACK" },
+      { btn: "START / ENTER", desc: "START & PAUSE" },
+      { btn: "SELECT / SHIFT", desc: "SELECT" }
     ]
   },
   {
