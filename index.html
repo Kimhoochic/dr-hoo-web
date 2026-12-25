@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>DR. HOO — Interactive GBA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      background-color: #111114;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none; /* 당겨서 새로고침 방지 */
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100dvh;
+      padding: 16px 12px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      color: #9a9aa6;
+      margin-top: 2px;
+    }
+
+    .console-frame {
+      width: 100%;
+      max-width: 720px;
+      background: #1c1c22;
+      border: 2px solid #2e2e38;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .screen-wrapper {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      touch-action: none; /* 게임 화면 내 줌·스크롤 완전 차단 */
+    }
+
+    #game {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .controls-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #888896;
+      text-align: center;
+    }
+
+    .promo-section {
+      width: 100%;
+      max-width: 720px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .promo-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888896;
+      margin-bottom: 10px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: #f4f4f6;
+      background: #22222a;
+      border: 1px solid #353542;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* 모바일 세로 화면 최적화: 가상 패드가 화면을 가리지 않도록 세로 공간 확보 */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+      header {
+        margin-bottom: 8px;
+      }
+      .console-frame {
+        padding: 6px;
+        border-radius: 12px;
+      }
+      .screen-wrapper {
+        aspect-ratio: auto;
+        height: 74dvh;
+      }
+      .controls-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DR. HOO</h1>
+    <p>Play the game &amp; listen to the soundtrack</p>
+  </header>
+
+  <main class="console-frame">
+    <div class="screen-wrapper">
+      <div id="game"></div>
+    </div>
+    <p class="controls-hint">PC 조작: 방향키 / Z(B) / X(A) / Enter(Start)</p>
+  </main>
+
+  <section class="promo-section">
+    <p class="promo-title">Listen &amp; Follow</p>
+    <div class="links">
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music</a>
+      <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <script>
+    EJS_player = '#game';
+    EJS_core = 'gba';
+    EJS_gameUrl = 'game.gba';
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    EJS_color = '#00d4ff';
+    EJS_startOnLoaded = false;
+    EJS_Buttons = {
+      playPause: true,
+      restart: true,
+      mute: true,
+      settings: true,
+      fullscreen: true,
+      saveState: false,
+      loadState: false,
+      screenRecord: false,
+      gamepad: false,
+      cheat: false,
+      volume: true,
+      saveSavFiles: false,
+      loadSavFiles: false,
+      quickSave: false,
+      quickLoad: false,
+      screenshot: false,
+      cacheManager: false
+    };
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
