@@ -6,36 +6,31 @@
   <title>DR-HOO — GAME AND MUSIC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f4f7fa;
-      --grid-line: #e6ecf2;
+      --bg-page: #f5f7fa;
       --navy: #33465c;
       --navy-dark: #253445;
       --tab-inactive: #dce4ee;
       --locked-bg: #dce4ee;
-      --locked-border: #a9b8c8;
-      --locked-text: #6d8096;
-      --slot-dash: #cfd9e3;
+      --locked-border: #b1bfd0;
+      --locked-text: #6e8196;
+      --slot-dash: #cfd8e3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-page);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 26px 26px;
       color: var(--navy);
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
       min-height: 100dvh;
-      padding: 26px 20px 60px;
+      padding: 28px 20px 60px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -65,40 +60,43 @@
 
     .brand-text h1 {
       font-family: 'Silkscreen', monospace;
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.02em;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
       color: var(--navy);
-      transform: scaleY(1.12);
+      display: inline-block;
+      transform: scaleX(0.82) scaleY(1.18);
       transform-origin: left bottom;
+      width: fit-content;
     }
 
     .brand-text p {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.88rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--navy);
-      margin-top: 6px;
+      margin-top: 5px;
+      line-height: 1;
     }
 
-    /* 시안과 동일한 닥터후 픽셀 아바타 박스 */
+    /* 시안 그대로 추출한 닥터후 아바타 */
     .avatar-box {
       width: 58px;
       height: 58px;
-      background: #f8fafc;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      image-rendering: pixelated;
     }
 
-    .avatar-box svg {
+    .avatar-box img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: block;
+      image-rendering: pixelated;
     }
 
     /* GAMES / MUSICS 탭 */
@@ -109,11 +107,11 @@
     }
 
     .tab-btn {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.05rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 8px 24px 9px;
+      padding: 6px 26px 7px;
       border: 2.5px solid var(--navy);
       background: var(--tab-inactive);
       color: var(--navy);
@@ -139,11 +137,11 @@
       gap: 22px;
     }
 
-    /* 게임 카드 (픽셀 느낌의 깔끔한 프레임) */
+    /* 게임 카드 */
     .card {
       background: var(--navy);
       border: 3px solid var(--navy);
-      border-radius: 3px;
+      border-radius: 4px;
       text-decoration: none;
       color: #ffffff;
       display: flex;
@@ -190,16 +188,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 11px 10px;
+      padding: 8px 11px 9px;
       background: var(--navy);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.92rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .play-label {
-      font-size: 0.85rem;
+      font-size: 1rem;
       letter-spacing: 0.04em;
     }
 
@@ -218,8 +216,8 @@
     }
 
     .card.locked .card-thumb {
-      background: #dde5ee;
-      border: 2px solid #bdcad8;
+      background: #dfe7f0;
+      border: 2px solid #c2cfdd;
     }
 
     .card.locked .card-footer {
@@ -235,12 +233,12 @@
       image-rendering: pixelated;
     }
 
-    /* 빈 점선 슬롯 (카드와 비율 동일) */
+    /* 빈 점선 슬롯 */
     .slot-empty {
       border: 2px dashed var(--slot-dash);
       border-radius: 5px;
-      aspect-ratio: 4 / 3.62;
-      background: rgba(255, 255, 255, 0.25);
+      aspect-ratio: 4 / 3.55;
+      background: rgba(255, 255, 255, 0.35);
     }
 
     /* MUSICS 탭 */
@@ -262,8 +260,8 @@
     .musics-panel.active { display: flex; }
 
     .musics-panel h2 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--navy);
@@ -277,10 +275,10 @@
         gap: 14px;
       }
       .brand-text h1 { font-size: 1.7rem; }
-      .brand-text p { font-size: 0.72rem; }
+      .brand-text p { font-size: 0.85rem; }
       .avatar-box { width: 48px; height: 48px; }
-      .tab-btn { font-size: 0.88rem; padding: 7px 16px 8px; }
-      .card-footer { font-size: 0.78rem; padding: 8px 9px; }
+      .tab-btn { font-size: 1.05rem; padding: 5px 18px 6px; }
+      .card-footer { font-size: 0.92rem; padding: 7px 9px; }
     }
   </style>
 </head>
@@ -292,66 +290,8 @@
           <h1>DR-HOO</h1>
           <p>GAME AND MUSIC</p>
         </div>
-        <!-- 최종 시안(입 없음·선글라스·탈모·넥타이 없음) 28x28 픽셀 아바타 -->
-        <div class="avatar-box" aria-label="DR-HOO avatar">
-          <svg viewBox="0 0 28 28" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-            <!-- 픽셀 계단형 테두리 -->
-            <rect x="1" y="1" width="26" height="26" fill="#f8fafc"/>
-            <rect x="2" y="0" width="24" height="1" fill="#33465c"/>
-            <rect x="2" y="27" width="24" height="1" fill="#33465c"/>
-            <rect x="0" y="2" width="1" height="24" fill="#33465c"/>
-            <rect x="27" y="2" width="1" height="24" fill="#33465c"/>
-            <rect x="1" y="1" width="1" height="1" fill="#33465c"/>
-            <rect x="26" y="1" width="1" height="1" fill="#33465c"/>
-            <rect x="1" y="26" width="1" height="1" fill="#33465c"/>
-            <rect x="26" y="26" width="1" height="1" fill="#33465c"/>
-
-            <!-- 정수리 외곽 & 작은 잔머리 -->
-            <rect x="11" y="4" width="6" height="1" fill="#33465c"/>
-            <rect x="13" y="5" width="2" height="1" fill="#33465c"/>
-            <rect x="9" y="5" width="2" height="1" fill="#33465c"/>
-            <rect x="17" y="5" width="2" height="1" fill="#33465c"/>
-            <rect x="8" y="6" width="1" height="2" fill="#33465c"/>
-            <rect x="19" y="6" width="1" height="2" fill="#33465c"/>
-
-            <!-- 양옆 탈모 머리 숱 -->
-            <rect x="6" y="8" width="2" height="5" fill="#33465c"/>
-            <rect x="20" y="8" width="2" height="5" fill="#33465c"/>
-            <rect x="7" y="7" width="1" height="1" fill="#33465c"/>
-            <rect x="20" y="7" width="1" height="1" fill="#33465c"/>
-
-            <!-- 선글라스 (빛 반사 2픽셀 포함) -->
-            <rect x="7" y="12" width="14" height="1" fill="#33465c"/>
-            <rect x="7" y="13" width="6" height="3" fill="#33465c"/>
-            <rect x="15" y="13" width="6" height="3" fill="#33465c"/>
-            <rect x="8" y="16" width="4" height="1" fill="#33465c"/>
-            <rect x="16" y="16" width="4" height="1" fill="#33465c"/>
-            <rect x="8" y="13" width="1" height="1" fill="#f8fafc"/>
-            <rect x="16" y="13" width="1" height="1" fill="#f8fafc"/>
-
-            <!-- 오른쪽 귀 -->
-            <rect x="21" y="14" width="1" height="2" fill="#33465c"/>
-
-            <!-- 얼굴 하관 (입 없음) -->
-            <rect x="7" y="16" width="1" height="3" fill="#33465c"/>
-            <rect x="20" y="16" width="1" height="3" fill="#33465c"/>
-            <rect x="8" y="19" width="1" height="1" fill="#33465c"/>
-            <rect x="19" y="19" width="1" height="1" fill="#33465c"/>
-            <rect x="9" y="20" width="10" height="1" fill="#33465c"/>
-
-            <!-- 목 & 넥타이 없는 깔끔한 셔츠 -->
-            <rect x="10" y="21" width="2" height="1" fill="#33465c"/>
-            <rect x="16" y="21" width="2" height="1" fill="#33465c"/>
-            <rect x="8" y="22" width="2" height="1" fill="#33465c"/>
-            <rect x="18" y="22" width="2" height="1" fill="#33465c"/>
-            <rect x="11" y="22" width="2" height="1" fill="#33465c"/>
-            <rect x="15" y="22" width="2" height="1" fill="#33465c"/>
-            <rect x="13" y="23" width="2" height="1" fill="#33465c"/>
-            <rect x="7" y="23" width="1" height="4" fill="#33465c"/>
-            <rect x="20" y="23" width="1" height="4" fill="#33465c"/>
-            <rect x="8" y="23" width="12" height="4" fill="#dce4ee"/>
-            <rect x="13" y="23" width="2" height="1" fill="#33465c"/>
-          </svg>
+        <div class="avatar-box">
+          <img src="avatar.png" alt="DR-HOO" />
         </div>
       </div>
 
@@ -401,7 +341,6 @@
         <rect x="7" y="9" width="2" height="3" fill="#708499"/>
       </svg>`;
 
-    // 썸네일 확장자 자동 탐색 (jpg / jpeg / png / JPG)
     function setupFallbackImg(imgEl, baseCover) {
       const base = baseCover.replace(/\.[^.]+$/, '');
       const candidates = [baseCover, `${base}.jpg`, `${base}.jpeg`, `${base}.png`, `${base}.JPG`];

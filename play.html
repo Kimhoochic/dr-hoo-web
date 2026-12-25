@@ -7,11 +7,10 @@
   <title>PLAY — DR-HOO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f4f7fa;
-      --grid-line: #e6ecf2;
+      --bg-page: #f5f7fa;
       --shell: #c7d4e2;
       --navy: #33465c;
       --btn-bg: #485b72;
@@ -30,12 +29,8 @@
 
     html, body {
       background-color: var(--bg-page);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 26px 26px;
       color: var(--navy);
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
       overscroll-behavior: none;
     }
 
@@ -57,12 +52,12 @@
       border: 3px solid var(--navy);
       border-radius: 18px 18px 26px 26px;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(37, 52, 69, 0.16), inset 0 2px 0 rgba(255,255,255,0.45);
+      box-shadow: 0 10px 24px rgba(37, 52, 69, 0.14), inset 0 2px 0 rgba(255,255,255,0.45);
     }
 
     .handheld-header {
       background: var(--shell);
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,15 +65,16 @@
     }
 
     .back-btn {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.85rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
       text-decoration: none;
       color: var(--navy);
       background: #eef3f8;
       border: 2px solid var(--navy);
       border-radius: 4px;
-      padding: 5px 11px;
+      padding: 4px 11px;
       box-shadow: 0 2px 0 var(--navy);
     }
 
@@ -87,12 +83,42 @@
       box-shadow: none;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .game-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.98rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+    }
+
+    /* 아주 작은 설정 버튼 */
+    .settings-toggle {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1.5px solid var(--navy);
+      background: #eef3f8;
+      color: var(--navy);
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.75;
+      transition: opacity 0.12s ease, background 0.12s ease;
+    }
+
+    .settings-toggle:hover,
+    .settings-toggle.active {
+      opacity: 1;
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .screen-bezel {
@@ -115,13 +141,25 @@
       height: 100%;
     }
 
-    /* EmulatorJS 기본 터치 오버레이만 숨김 */
+    /* EmulatorJS 기본 터치 패드 숨김 */
     .ejs_virtualGamepad_parent,
     .ejs_virtualGamepad_button {
       display: none !important;
     }
 
-    /* 컨트롤러 영역 (나사 점 4개 제거됨) */
+    /* 설정 버튼(⚙)을 누르기 전에는 에뮬레이터 메뉴/오버레이 완전 숨김 */
+    .screen-frame:not(.show-menu) .ejs_menu_bar,
+    .screen-frame:not(.show-menu) .ejs_popup_box,
+    .screen-frame:not(.show-menu) .ejs_context_menu,
+    .screen-frame:not(.show-menu) .ejs_menu_button,
+    .screen-frame:not(.show-menu) [class*="ejs_menu"],
+    .screen-frame:not(.show-menu) [class*="ejs_popup"] {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* 컨트롤러 영역 (나사 점 없음) */
     .control-deck {
       background: linear-gradient(180deg, #cbd7e4 0%, #bccad9 100%);
       padding: 0 18px 26px;
@@ -140,9 +178,9 @@
       color: #eef3f8;
       border: 2px solid var(--btn-dark);
       border-top: none;
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -269,9 +307,9 @@
       background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
       border: 2px solid var(--btn-dark);
       color: #eef3f8;
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -318,7 +356,7 @@
     }
 
     .meta-label {
-      font-size: 0.7rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--navy);
@@ -328,16 +366,16 @@
     .controls-card {
       width: 100%;
       max-width: 420px;
-      background: #f8fafc;
+      background: #ffffff;
       border: 2.5px solid var(--navy);
       border-radius: 8px;
       padding: 13px 16px;
     }
 
     .controls-card h2 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.88rem;
+      font-size: 1rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 2px solid var(--shell);
@@ -348,7 +386,7 @@
       list-style: none;
       display: grid;
       gap: 7px;
-      font-size: 0.82rem;
+      font-size: 0.96rem;
     }
 
     .controls-list li {
@@ -362,9 +400,9 @@
       background: #e1e8f0;
       border: 1.5px solid var(--navy);
       border-radius: 4px;
-      padding: 2px 8px;
+      padding: 1px 8px;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.88rem;
       color: var(--navy);
     }
 
@@ -388,11 +426,14 @@
   <div class="handheld">
     <div class="handheld-header">
       <a href="index.html" class="back-btn">← GAMES</a>
-      <div class="game-title" id="title-display">LOADING...</div>
+      <div class="header-right">
+        <div class="game-title" id="title-display">LOADING...</div>
+        <button class="settings-toggle" id="settings-btn" type="button" title="Emulator Settings">⚙</button>
+      </div>
     </div>
 
     <div class="screen-bezel">
-      <div class="screen-frame">
+      <div class="screen-frame" id="screen-frame">
         <div id="game"></div>
       </div>
     </div>
@@ -458,15 +499,22 @@
       document.getElementById('controls-card').style.display = 'none';
     }
 
-    // EmulatorJS 안정화 설정 (충돌 유발 옵션 제거)
+    // 작은 ⚙ 버튼으로만 에뮬레이터 설정 창 열기/닫기
+    const screenFrame = document.getElementById('screen-frame');
+    const settingsBtn = document.getElementById('settings-btn');
+    settingsBtn.addEventListener('click', () => {
+      const isOpen = screenFrame.classList.toggle('show-menu');
+      settingsBtn.classList.toggle('active', isOpen);
+    });
+
+    // EmulatorJS 설정
     window.EJS_player = '#game';
     window.EJS_core = 'gba';
     window.EJS_gameUrl = selected.rom;
     window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
     window.EJS_color = '#33465c';
-    window.EJS_startOnLoaded = false;
+    window.EJS_startOnLoaded = true;
 
-    // 커스텀 게임기 버튼 -> EmulatorJS 입력 연동
     function sendGbaInput(btnIndex, pressed) {
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
         try {
@@ -500,7 +548,6 @@
       btn.addEventListener('pointercancel', release);
     });
 
-    // PC 키보드 입력 시 화면 버튼 눌림 효과
     const keyToBtn = {
       'ArrowUp': '4', 'ArrowDown': '5', 'ArrowLeft': '6', 'ArrowRight': '7',
       'z': '0', 'Z': '0', 'x': '8', 'X': '8',
