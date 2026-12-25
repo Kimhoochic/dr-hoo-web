@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>PLAY — DR-HOO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
       -webkit-tap-highlight-color: transparent;
       -webkit-user-select: none;
       user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -32,6 +33,7 @@
       color: var(--navy);
       font-family: 'Barlow Condensed', sans-serif;
       overscroll-behavior: none;
+      touch-action: manipulation;
     }
 
     body {
@@ -44,7 +46,6 @@
       gap: 16px;
     }
 
-    /* PC & 모바일 동일 게임기 디자인 */
     .handheld {
       width: 100%;
       max-width: 420px;
@@ -53,6 +54,8 @@
       border-radius: 18px 18px 26px 26px;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(37, 52, 69, 0.14), inset 0 2px 0 rgba(255,255,255,0.45);
+      display: flex;
+      flex-direction: column;
     }
 
     .handheld-header {
@@ -62,6 +65,7 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 3px solid #141a22;
+      flex-shrink: 0;
     }
 
     .back-btn {
@@ -86,7 +90,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .game-title {
@@ -96,7 +100,30 @@
       letter-spacing: 0.05em;
     }
 
-    /* 네모 칸 없이 톱니바퀴 아이콘만 크게 표시 */
+    /* 모바일 전용 키 설명(?) 버튼 — PC에서는 숨김 */
+    .help-toggle {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--navy);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+    }
+
+    .help-toggle.active {
+      background: var(--navy);
+      color: #eef3f8;
+      opacity: 1;
+    }
+
     .settings-toggle {
       width: 28px;
       height: 28px;
@@ -112,9 +139,7 @@
       transition: transform 0.2s ease, opacity 0.15s ease;
     }
 
-    .settings-toggle:hover {
-      opacity: 1;
-    }
+    .settings-toggle:hover { opacity: 1; }
 
     .settings-toggle.active {
       opacity: 1;
@@ -131,6 +156,7 @@
     .screen-bezel {
       background: #11161d;
       padding: 10px 10px 12px;
+      flex-shrink: 0;
     }
 
     .screen-frame {
@@ -148,7 +174,6 @@
       height: 100%;
     }
 
-    /* EmulatorJS 기본 터치 패드 및 자동 메뉴 숨김 */
     .ejs_virtualGamepad_parent,
     .ejs_virtualGamepad_button,
     .ejs_menu_bar,
@@ -162,31 +187,28 @@
       pointer-events: none !important;
     }
 
-    /* 톱니바퀴 클릭 시 뜨는 전용 설정 오버레이 */
-    .settings-overlay {
+    /* 설정 & 모바일 키 설명 오버레이 */
+    .screen-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(17, 22, 29, 0.9);
+      background: rgba(17, 22, 29, 0.92);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 16px;
+      padding: 14px;
       z-index: 50;
       color: #eef3f8;
     }
 
-    .settings-overlay.open {
-      display: flex;
-    }
+    .screen-overlay.open { display: flex; }
 
-    .settings-overlay-title {
+    .overlay-title {
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #a9bcd0;
-      margin-bottom: 2px;
     }
 
     .settings-grid {
@@ -210,9 +232,7 @@
       cursor: pointer;
     }
 
-    .set-action-btn:hover {
-      background: #3a4f68;
-    }
+    .set-action-btn:hover { background: #3a4f68; }
 
     .set-action-btn.close-btn {
       grid-column: span 2;
@@ -238,10 +258,38 @@
       cursor: pointer;
     }
 
-    /* 컨트롤러 영역 (나사 점 없음) */
+    .mobile-controls-list {
+      list-style: none;
+      width: 100%;
+      max-width: 240px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .mobile-controls-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 4px;
+    }
+
+    .mobile-controls-list .key-badge {
+      background: #2b3b4e;
+      border-color: #6b8199;
+      color: #eef3f8;
+      font-size: 0.82rem;
+    }
+
+    .mobile-controls-list .key-desc {
+      color: #cbd7e4;
+    }
+
     .control-deck {
       background: linear-gradient(180deg, #cbd7e4 0%, #bccad9 100%);
       padding: 0 18px 26px;
+      touch-action: none;
     }
 
     .shoulder-row {
@@ -292,20 +340,22 @@
     }
 
     .dpad-well {
-      width: 122px;
-      height: 122px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       background: rgba(154, 172, 191, 0.45);
       box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
     }
 
     .dpad {
       position: relative;
-      width: 104px;
-      height: 104px;
+      width: 108px;
+      height: 108px;
+      touch-action: none;
     }
 
     .dpad-btn {
@@ -319,32 +369,33 @@
       justify-content: center;
       font-size: 0.65rem;
       touch-action: none;
+      pointer-events: none;
     }
 
     .dpad-btn.up {
-      top: 0; left: 33px; width: 38px; height: 38px;
+      top: 0; left: 35px; width: 38px; height: 38px;
       border-bottom: none; border-radius: 6px 6px 0 0;
       box-shadow: inset 0 2px 0 rgba(255,255,255,0.18);
     }
     .dpad-btn.down {
-      bottom: 0; left: 33px; width: 38px; height: 38px;
+      bottom: 0; left: 35px; width: 38px; height: 38px;
       border-top: none; border-radius: 0 0 6px 6px;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
     .dpad-btn.left {
-      top: 33px; left: 0; width: 38px; height: 38px;
+      top: 35px; left: 0; width: 38px; height: 38px;
       border-right: none; border-radius: 6px 0 0 6px;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
     .dpad-btn.right {
-      top: 33px; right: 0; width: 38px; height: 38px;
-      border-left: none; border-radius: 0 6px 6px 0;
+      top: 35px; right: 0; width: 38px; height: 38px;
+      border-left: none; border-radius: 6px 6px 6px 0;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
 
     .dpad-center {
       position: absolute;
-      top: 33px; left: 33px;
+      top: 35px; left: 35px;
       width: 38px; height: 38px;
       background: var(--btn-bg);
       display: flex;
@@ -367,8 +418,8 @@
     }
 
     .ab-well {
-      width: 136px;
-      height: 74px;
+      width: 140px;
+      height: 76px;
       border-radius: 40px;
       background: rgba(154, 172, 191, 0.45);
       box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
@@ -377,11 +428,12 @@
       justify-content: space-between;
       padding: 0 11px;
       transform: rotate(-22deg);
+      touch-action: none;
     }
 
     .btn-round {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
       border: 2px solid var(--btn-dark);
@@ -407,7 +459,7 @@
     .meta-row {
       display: flex;
       justify-content: center;
-      gap: 24px;
+      gap: 28px;
     }
 
     .meta-wrap {
@@ -418,8 +470,8 @@
     }
 
     .btn-pill {
-      width: 48px;
-      height: 16px;
+      width: 52px;
+      height: 18px;
       border-radius: 10px;
       background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
       border: 2px solid var(--btn-dark);
@@ -441,7 +493,6 @@
       color: var(--navy);
     }
 
-    /* 게임별 키 설명 */
     .controls-card {
       width: 100%;
       max-width: 420px;
@@ -500,13 +551,86 @@
       color: #4b6077;
     }
 
-    @media (max-width: 460px) {
-      body {
-        padding: 10px 8px 24px;
-        justify-content: flex-start;
+    /* ===== 모바일 전용: 화면 완전 고정 (확대/스크롤/횡이동 차단) ===== */
+    @media (max-width: 600px) {
+      html, body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        touch-action: none;
+        background: var(--shell);
       }
+
+      body {
+        padding: 0;
+        gap: 0;
+        justify-content: stretch;
+      }
+
       .handheld {
-        border-radius: 14px 14px 22px 22px;
+        max-width: 100%;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .handheld-header {
+        padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      }
+
+      .help-toggle {
+        display: flex;
+      }
+
+      .control-deck {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0 20px max(22px, env(safe-area-inset-bottom));
+      }
+
+      .shoulder-row {
+        margin: 0 -20px 0;
+      }
+
+      .main-controls {
+        padding: 0 2px;
+      }
+
+      .dpad-well {
+        width: 142px;
+        height: 142px;
+      }
+
+      .dpad {
+        width: 122px;
+        height: 122px;
+      }
+
+      .dpad-btn.up { top: 0; left: 40px; width: 42px; height: 42px; }
+      .dpad-btn.down { bottom: 0; left: 40px; width: 42px; height: 42px; }
+      .dpad-btn.left { top: 40px; left: 0; width: 42px; height: 42px; }
+      .dpad-btn.right { top: 40px; right: 0; width: 42px; height: 42px; }
+      .dpad-center { top: 40px; left: 40px; width: 42px; height: 42px; }
+
+      .ab-well {
+        width: 148px;
+        height: 82px;
+      }
+
+      .btn-round {
+        width: 56px;
+        height: 56px;
+        font-size: 1.4rem;
+      }
+
+      /* 모바일에서는 하단 키 설명 카드를 숨겨 스크롤/밀림 완전 제거 */
+      .controls-card {
+        display: none !important;
       }
     }
   </style>
@@ -517,6 +641,7 @@
       <a href="index.html" class="back-btn">← GAMES</a>
       <div class="header-right">
         <div class="game-title" id="title-display">LOADING...</div>
+        <button class="help-toggle" id="help-btn" type="button" aria-label="Controls" title="Controls">?</button>
         <button class="settings-toggle" id="settings-btn" type="button" aria-label="Settings" title="Settings">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
@@ -529,9 +654,9 @@
       <div class="screen-frame" id="screen-frame">
         <div id="game"></div>
 
-        <!-- 전용 설정 창 -->
-        <div class="settings-overlay" id="settings-overlay">
-          <div class="settings-overlay-title">SETTINGS</div>
+        <!-- 설정 오버레이 -->
+        <div class="screen-overlay" id="settings-overlay">
+          <div class="overlay-title">SETTINGS</div>
           <div class="vol-row">
             <span>VOL</span>
             <input type="range" id="vol-slider" min="0" max="1" step="0.05" value="1" />
@@ -544,22 +669,29 @@
             <button class="set-action-btn close-btn" id="btn-close-set" type="button">CLOSE</button>
           </div>
         </div>
+
+        <!-- 모바일 전용 키 설명 오버레이 -->
+        <div class="screen-overlay" id="help-overlay">
+          <div class="overlay-title">CONTROLS</div>
+          <ul class="mobile-controls-list" id="mobile-controls-list"></ul>
+          <button class="set-action-btn close-btn" id="btn-close-help" type="button" style="width:100%;max-width:240px;">CLOSE</button>
+        </div>
       </div>
     </div>
 
-    <div class="control-deck">
+    <div class="control-deck" id="control-deck">
       <div class="shoulder-row">
         <button class="btn-shoulder left" data-btn="10" type="button">L</button>
         <button class="btn-shoulder right" data-btn="11" type="button">R</button>
       </div>
 
       <div class="main-controls">
-        <div class="dpad-well">
+        <div class="dpad-well" id="dpad-zone">
           <div class="dpad">
-            <button class="dpad-btn up" data-btn="4" type="button" aria-label="Up">▲</button>
-            <button class="dpad-btn down" data-btn="5" type="button" aria-label="Down">▼</button>
-            <button class="dpad-btn left" data-btn="6" type="button" aria-label="Left">◀</button>
-            <button class="dpad-btn right" data-btn="7" type="button" aria-label="Right">▶</button>
+            <div class="dpad-btn up" data-dpad="4">▲</div>
+            <div class="dpad-btn down" data-dpad="5">▼</div>
+            <div class="dpad-btn left" data-dpad="6">◀</div>
+            <div class="dpad-btn right" data-dpad="7">▶</div>
             <div class="dpad-center"></div>
           </div>
         </div>
@@ -583,6 +715,7 @@
     </div>
   </div>
 
+  <!-- PC용 하단 키 설명 카드 -->
   <section class="controls-card" id="controls-card">
     <h2>CONTROLS</h2>
     <ul class="controls-list" id="controls-list"></ul>
@@ -590,6 +723,12 @@
 
   <script src="games.js"></script>
   <script>
+    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+
+    // iOS 핀치 줌 / 더블탭 줌 완전 차단
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
     const selected = GAMES.find(g => g.id === id && g.rom) || GAMES.find(g => g.rom) || GAMES[0];
@@ -597,34 +736,45 @@
     document.title = `${selected.title} — DR-HOO`;
     document.getElementById('title-display').textContent = selected.title;
 
-    // 직관적인 십자키 SVG
     const DPAD_ICON_SVG = `
       <svg class="mini-dpad" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7V2z"/>
       </svg>`;
 
     const controlsList = document.getElementById('controls-list');
+    const mobileControlsList = document.getElementById('mobile-controls-list');
+
     if (selected.controls && selected.controls.length > 0) {
       selected.controls.forEach(item => {
-        const li = document.createElement('li');
         const keyHtml = item.type === 'dpad'
           ? `${DPAD_ICON_SVG} <span>/ ↑↓←→</span>`
           : item.btn;
-        li.innerHTML = `<span class="key-badge">${keyHtml}</span><span class="key-desc">${item.desc}</span>`;
-        controlsList.appendChild(li);
+        const html = `<span class="key-badge">${keyHtml}</span><span class="key-desc">${item.desc}</span>`;
+
+        const li1 = document.createElement('li');
+        li1.innerHTML = html;
+        controlsList.appendChild(li1);
+
+        const li2 = document.createElement('li');
+        li2.innerHTML = html;
+        mobileControlsList.appendChild(li2);
       });
     } else {
       document.getElementById('controls-card').style.display = 'none';
+      document.getElementById('help-btn').style.display = 'none';
     }
 
-    // 전용 설정 창 제어
+    // 설정 & 키 설명 오버레이 제어
     const settingsBtn = document.getElementById('settings-btn');
     const settingsOverlay = document.getElementById('settings-overlay');
+    const helpBtn = document.getElementById('help-btn');
+    const helpOverlay = document.getElementById('help-overlay');
     const btnPause = document.getElementById('btn-pause');
     const btnRestart = document.getElementById('btn-restart');
     const btnMute = document.getElementById('btn-mute');
     const btnFull = document.getElementById('btn-full');
     const btnCloseSet = document.getElementById('btn-close-set');
+    const btnCloseHelp = document.getElementById('btn-close-help');
     const volSlider = document.getElementById('vol-slider');
 
     let isPaused = false;
@@ -632,12 +782,22 @@
 
     function toggleSettings(force) {
       const open = force !== undefined ? force : !settingsOverlay.classList.contains('open');
+      if (open) toggleHelp(false);
       settingsOverlay.classList.toggle('open', open);
       settingsBtn.classList.toggle('active', open);
     }
 
+    function toggleHelp(force) {
+      const open = force !== undefined ? force : !helpOverlay.classList.contains('open');
+      if (open) toggleSettings(false);
+      helpOverlay.classList.toggle('open', open);
+      helpBtn.classList.toggle('active', open);
+    }
+
     settingsBtn.addEventListener('click', () => toggleSettings());
     btnCloseSet.addEventListener('click', () => toggleSettings(false));
+    helpBtn.addEventListener('click', () => toggleHelp());
+    btnCloseHelp.addEventListener('click', () => toggleHelp(false));
 
     btnPause.addEventListener('click', () => {
       if (!window.EJS_emulator) return;
@@ -687,13 +847,14 @@
       else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
     });
 
-    // EmulatorJS 설정
+    // EmulatorJS 설정 (모바일은 터치로 안정 실행, PC는 자동 실행)
     window.EJS_player = '#game';
     window.EJS_core = 'gba';
     window.EJS_gameUrl = selected.rom;
     window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
     window.EJS_color = '#33465c';
-    window.EJS_startOnLoaded = true;
+    window.EJS_threads = false;
+    window.EJS_startOnLoaded = !isMobile;
 
     function sendGbaInput(btnIndex, pressed) {
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
@@ -703,53 +864,144 @@
       }
     }
 
+    // 1) 슬라이드·대각선 지원 십자키 (D-PAD)
+    const dpadZone = document.getElementById('dpad-zone');
+    const dpadEls = {
+      4: dpadZone.querySelector('[data-dpad="4"]'),
+      5: dpadZone.querySelector('[data-dpad="5"]'),
+      6: dpadZone.querySelector('[data-dpad="6"]'),
+      7: dpadZone.querySelector('[data-dpad="7"]')
+    };
+    const dpadState = { 4: false, 5: false, 6: false, 7: false };
+    let dpadPointerId = null;
+
+    function updateDpadFromPoint(clientX, clientY) {
+      const rect = dpadZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const deadzone = 12;
+
+      const next = { 4: false, 5: false, 6: false, 7: false };
+      if (dist > deadzone) {
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI); // -180 ~ 180
+        // 8방향(대각선 포함) 판정
+        if (angle > -157.5 && angle < -22.5) next[4] = true;  // UP
+        if (angle > 22.5 && angle < 157.5) next[5] = true;    // DOWN
+        if (angle > 112.5 || angle < -112.5) next[6] = true;  // LEFT
+        if (angle > -67.5 && angle < 67.5) next[7] = true;    // RIGHT
+      }
+
+      [4, 5, 6, 7].forEach(idx => {
+        if (dpadState[idx] !== next[idx]) {
+          dpadState[idx] = next[idx];
+          dpadEls[idx].classList.toggle('pressed', next[idx]);
+          sendGbaInput(idx, next[idx]);
+        }
+      });
+    }
+
+    function releaseDpad() {
+      dpadPointerId = null;
+      [4, 5, 6, 7].forEach(idx => {
+        if (dpadState[idx]) {
+          dpadState[idx] = false;
+          dpadEls[idx].classList.remove('pressed');
+          sendGbaInput(idx, false);
+        }
+      });
+    }
+
+    dpadZone.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dpadPointerId = e.pointerId;
+      dpadZone.setPointerCapture(e.pointerId);
+      updateDpadFromPoint(e.clientX, e.clientY);
+    });
+
+    dpadZone.addEventListener('pointermove', (e) => {
+      if (e.pointerId === dpadPointerId) {
+        e.preventDefault();
+        updateDpadFromPoint(e.clientX, e.clientY);
+      }
+    });
+
+    dpadZone.addEventListener('pointerup', (e) => {
+      if (e.pointerId === dpadPointerId) {
+        e.preventDefault();
+        releaseDpad();
+      }
+    });
+
+    dpadZone.addEventListener('pointercancel', (e) => {
+      if (e.pointerId === dpadPointerId) releaseDpad();
+    });
+
+    // 2) 일반 버튼 (A, B, L, R, SELECT, START) — 멀티터치 지원
     document.querySelectorAll('[data-btn]').forEach(btn => {
       const idx = btn.dataset.btn;
+      const activePointers = new Set();
 
-      const press = (e) => {
+      btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        btn.setPointerCapture(e.pointerId);
+        activePointers.add(e.pointerId);
         btn.classList.add('pressed');
         sendGbaInput(idx, true);
-      };
+      });
 
       const release = (e) => {
         e.preventDefault();
-        if (btn.classList.contains('pressed')) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0) {
           btn.classList.remove('pressed');
           sendGbaInput(idx, false);
         }
       };
 
-      btn.addEventListener('pointerdown', (e) => {
-        btn.setPointerCapture(e.pointerId);
-        press(e);
-      });
       btn.addEventListener('pointerup', release);
       btn.addEventListener('pointercancel', release);
     });
 
+    // 3) PC 키보드 매핑
     const keyToBtn = {
-      'ArrowUp': '4', 'ArrowDown': '5', 'ArrowLeft': '6', 'ArrowRight': '7',
-      'z': '0', 'Z': '0', 'x': '8', 'X': '8',
-      'a': '10', 'A': '10', 's': '11', 'S': '11',
-      'Shift': '2', 'Enter': '3'
+      'ArrowUp': '4',
+      'ArrowDown': '5',
+      'ArrowLeft': '6',
+      'ArrowRight': '7',
+      'z': '0', 'Z': '0',
+      'x': '8', 'X': '8',
+      'a': '10', 'A': '10',
+      's': '11', 'S': '11',
+      'Shift': '2',
+      'Enter': '3'
     };
 
     window.addEventListener('keydown', (e) => {
       const idx = keyToBtn[e.key];
-      if (idx !== undefined) {
-        const el = document.querySelector(`[data-btn="${idx}"]`);
-        if (el) el.classList.add('pressed');
+      if (idx !== undefined && window.EJS_emulator && window.EJS_emulator.gameManager) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat) {
+          const el = document.querySelector(`[data-btn="${idx}"], [data-dpad="${idx}"]`);
+          if (el) el.classList.add('pressed');
+          sendGbaInput(idx, true);
+        }
       }
-    });
+    }, true);
 
     window.addEventListener('keyup', (e) => {
       const idx = keyToBtn[e.key];
-      if (idx !== undefined) {
-        const el = document.querySelector(`[data-btn="${idx}"]`);
+      if (idx !== undefined && window.EJS_emulator && window.EJS_emulator.gameManager) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const el = document.querySelector(`[data-btn="${idx}"], [data-dpad="${idx}"]`);
         if (el) el.classList.remove('pressed');
+        sendGbaInput(idx, false);
       }
-    });
+    }, true);
   </script>
   <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
