@@ -7,18 +7,16 @@
   <title>PLAY — DR-HOO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f3f6f9;
-      --grid-line: #e4eaf1;
-      --shell: #c7d3e0;
-      --shell-light: #d7e1ec;
-      --shell-shadow: #9fb0c2;
+      --bg-page: #f4f7fa;
+      --grid-line: #e6ecf2;
+      --shell: #c7d4e2;
       --navy: #33465c;
       --btn-bg: #485b72;
-      --btn-dark: #2c3b4c;
-      --btn-active: #253445;
+      --btn-dark: #283647;
+      --btn-active: #223040;
     }
 
     * {
@@ -35,9 +33,9 @@
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-size: 26px 26px;
       color: var(--navy);
-      font-family: 'Space Mono', monospace;
+      font-family: 'Chakra Petch', sans-serif;
       overscroll-behavior: none;
     }
 
@@ -47,42 +45,41 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 12px 32px;
+      padding: 18px 12px 32px;
       gap: 16px;
     }
 
-    /* PC와 모바일 모두 동일한 게임기 본체 */
+    /* PC & 모바일 동일 게임기 디자인 */
     .handheld {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: var(--shell);
       border: 3px solid var(--navy);
       border-radius: 18px 18px 26px 26px;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(37, 52, 69, 0.16), inset 0 2px 0 rgba(255,255,255,0.45);
+      box-shadow: 0 10px 24px rgba(37, 52, 69, 0.16), inset 0 2px 0 rgba(255,255,255,0.45);
     }
 
-    /* 상단 바 (← GAMES + 게임 제목) */
     .handheld-header {
       background: var(--shell);
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #161c24;
+      border-bottom: 3px solid #141a22;
     }
 
     .back-btn {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.78rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
       text-decoration: none;
       color: var(--navy);
       background: #eef3f8;
       border: 2px solid var(--navy);
       border-radius: 4px;
-      padding: 6px 10px;
+      padding: 5px 11px;
       box-shadow: 0 2px 0 var(--navy);
-      transition: transform 0.08s ease;
     }
 
     .back-btn:active {
@@ -91,15 +88,15 @@
     }
 
     .game-title {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.9rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--navy);
       letter-spacing: 0.04em;
     }
 
-    /* 게임 화면 베젤 */
     .screen-bezel {
-      background: #141920;
+      background: #11161d;
       padding: 10px 10px 12px;
     }
 
@@ -107,7 +104,7 @@
       width: 100%;
       aspect-ratio: 3 / 2;
       background: #000;
-      border: 2px solid #2c3847;
+      border: 2px solid #2b3847;
       overflow: hidden;
       position: relative;
       touch-action: none;
@@ -118,20 +115,18 @@
       height: 100%;
     }
 
-    /* EmulatorJS 기본 모바일 오버레이 숨김 (커스텀 게임기 버튼 사용) */
+    /* EmulatorJS 기본 터치 오버레이만 숨김 */
     .ejs_virtualGamepad_parent,
     .ejs_virtualGamepad_button {
       display: none !important;
     }
 
-    /* 컨트롤러 영역 (나사 점 없음) */
+    /* 컨트롤러 영역 (나사 점 4개 제거됨) */
     .control-deck {
-      background: linear-gradient(180deg, #cad6e3 0%, #bccad8 100%);
+      background: linear-gradient(180deg, #cbd7e4 0%, #bccad9 100%);
       padding: 0 18px 26px;
-      position: relative;
     }
 
-    /* L / R 숄더 버튼 */
     .shoulder-row {
       display: flex;
       justify-content: space-between;
@@ -145,9 +140,9 @@
       color: #eef3f8;
       border: 2px solid var(--btn-dark);
       border-top: none;
-      font-family: 'Space Mono', monospace;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -172,20 +167,18 @@
       background: var(--btn-active);
     }
 
-    /* 메인 버튼 행 (십자키 + B/A) */
     .main-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 4px 26px;
+      padding: 4px 4px 26px;
     }
 
-    /* 십자키 (D-PAD) */
     .dpad-well {
-      width: 124px;
-      height: 124px;
+      width: 122px;
+      height: 122px;
       border-radius: 50%;
-      background: rgba(159, 176, 194, 0.45);
+      background: rgba(154, 172, 191, 0.45);
       box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
       display: flex;
       align-items: center;
@@ -194,15 +187,15 @@
 
     .dpad {
       position: relative;
-      width: 106px;
-      height: 106px;
+      width: 104px;
+      height: 104px;
     }
 
     .dpad-btn {
       position: absolute;
       background: var(--btn-bg);
       border: 2px solid var(--btn-dark);
-      color: #253445;
+      color: #243344;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -212,33 +205,29 @@
     }
 
     .dpad-btn.up {
-      top: 0; left: 34px; width: 38px; height: 38px;
-      border-bottom: none;
-      border-radius: 6px 6px 0 0;
+      top: 0; left: 33px; width: 38px; height: 38px;
+      border-bottom: none; border-radius: 6px 6px 0 0;
       box-shadow: inset 0 2px 0 rgba(255,255,255,0.18);
     }
     .dpad-btn.down {
-      bottom: 0; left: 34px; width: 38px; height: 38px;
-      border-top: none;
-      border-radius: 0 0 6px 6px;
+      bottom: 0; left: 33px; width: 38px; height: 38px;
+      border-top: none; border-radius: 0 0 6px 6px;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
     .dpad-btn.left {
-      top: 34px; left: 0; width: 38px; height: 38px;
-      border-right: none;
-      border-radius: 6px 0 0 6px;
+      top: 33px; left: 0; width: 38px; height: 38px;
+      border-right: none; border-radius: 6px 0 0 6px;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
     .dpad-btn.right {
-      top: 34px; right: 0; width: 38px; height: 38px;
-      border-left: none;
-      border-radius: 0 6px 6px 0;
+      top: 33px; right: 0; width: 38px; height: 38px;
+      border-left: none; border-radius: 0 6px 6px 0;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
 
     .dpad-center {
       position: absolute;
-      top: 34px; left: 34px;
+      top: 33px; left: 33px;
       width: 38px; height: 38px;
       background: var(--btn-bg);
       display: flex;
@@ -260,12 +249,11 @@
       color: #dce6f0;
     }
 
-    /* B / A 버튼 영역 */
     .ab-well {
-      width: 138px;
-      height: 76px;
+      width: 136px;
+      height: 74px;
       border-radius: 40px;
-      background: rgba(159, 176, 194, 0.45);
+      background: rgba(154, 172, 191, 0.45);
       box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
       display: flex;
       align-items: center;
@@ -275,15 +263,15 @@
     }
 
     .btn-round {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
       border: 2px solid var(--btn-dark);
       color: #eef3f8;
-      font-family: 'Space Mono', monospace;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -299,7 +287,6 @@
       background: var(--btn-active);
     }
 
-    /* SELECT / START 버튼 */
     .meta-row {
       display: flex;
       justify-content: center;
@@ -331,26 +318,26 @@
     }
 
     .meta-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--navy);
     }
 
-    /* 게임별 키 설명 박스 */
+    /* 게임별 키 설명 */
     .controls-card {
       width: 100%;
-      max-width: 430px;
-      background: #f7f9fc;
+      max-width: 420px;
+      background: #f8fafc;
       border: 2.5px solid var(--navy);
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 13px 16px;
     }
 
     .controls-card h2 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.8rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 2px solid var(--shell);
@@ -361,7 +348,7 @@
       list-style: none;
       display: grid;
       gap: 7px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
 
     .controls-list li {
@@ -375,9 +362,9 @@
       background: #e1e8f0;
       border: 1.5px solid var(--navy);
       border-radius: 4px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       color: var(--navy);
     }
 
@@ -446,7 +433,6 @@
     </div>
   </div>
 
-  <!-- 게임별 키 설명 -->
   <section class="controls-card" id="controls-card">
     <h2>CONTROLS</h2>
     <ul class="controls-list" id="controls-list"></ul>
@@ -461,7 +447,6 @@
     document.title = `${selected.title} — DR-HOO`;
     document.getElementById('title-display').textContent = selected.title;
 
-    // 게임별 키 설명 렌더링
     const controlsList = document.getElementById('controls-list');
     if (selected.controls && selected.controls.length > 0) {
       selected.controls.forEach(item => {
@@ -473,36 +458,15 @@
       document.getElementById('controls-card').style.display = 'none';
     }
 
-    // EmulatorJS 설정
-    EJS_player = '#game';
-    EJS_core = 'gba';
-    EJS_gameUrl = selected.rom;
-    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-    EJS_color = '#33465c';
-    EJS_startOnLoaded = false;
-    EJS_VirtualGamepadSettings = [];
-    EJS_defaultControls = {
-      0: {
-        0: { value: 'z' },      // B
-        2: { value: 'shift' },  // SELECT
-        3: { value: 'enter' },  // START
-        4: { value: 'up arrow' },
-        5: { value: 'down arrow' },
-        6: { value: 'left arrow' },
-        7: { value: 'right arrow' },
-        8: { value: 'x' },      // A
-        10: { value: 'a' },     // L
-        11: { value: 's' }      // R
-      }
-    };
-    EJS_Buttons = {
-      playPause: true, restart: true, mute: true, settings: false, fullscreen: true,
-      saveState: false, loadState: false, screenRecord: false, gamepad: false,
-      cheat: false, volume: true, saveSavFiles: false, loadSavFiles: false,
-      quickSave: false, quickLoad: false, screenshot: false, cacheManager: false
-    };
+    // EmulatorJS 안정화 설정 (충돌 유발 옵션 제거)
+    window.EJS_player = '#game';
+    window.EJS_core = 'gba';
+    window.EJS_gameUrl = selected.rom;
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_color = '#33465c';
+    window.EJS_startOnLoaded = false;
 
-    // 커스텀 게임기 버튼 -> EmulatorJS 입력 연동 (멀티터치 + 마우스 지원)
+    // 커스텀 게임기 버튼 -> EmulatorJS 입력 연동
     function sendGbaInput(btnIndex, pressed) {
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
         try {
@@ -511,8 +475,7 @@
       }
     }
 
-    const buttons = document.querySelectorAll('[data-btn]');
-    buttons.forEach(btn => {
+    document.querySelectorAll('[data-btn]').forEach(btn => {
       const idx = btn.dataset.btn;
 
       const press = (e) => {
@@ -537,7 +500,7 @@
       btn.addEventListener('pointercancel', release);
     });
 
-    // PC 키보드 입력 시 화면 게임기 버튼도 함께 눌리는 시각 효과
+    // PC 키보드 입력 시 화면 버튼 눌림 효과
     const keyToBtn = {
       'ArrowUp': '4', 'ArrowDown': '5', 'ArrowLeft': '6', 'ArrowRight': '7',
       'z': '0', 'Z': '0', 'x': '8', 'X': '8',
