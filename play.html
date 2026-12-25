@@ -206,19 +206,17 @@
       pointer-events: none !important;
     }
 
-    /* 커스텀 카트리지 로딩/부팅 오버레이 */
+    /* 간결한 시작 / 로딩 오버레이 (깜빡임 없음) */
     .boot-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, #1b2634 0%, #131b26 100%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
       z-index: 40;
       color: #dce6f0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
     .boot-overlay.hidden {
@@ -226,52 +224,16 @@
       pointer-events: none;
     }
 
-    .boot-brand {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: #829ab3;
-    }
-
-    .boot-status {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #eef3f8;
-    }
-
-    .boot-bar {
-      width: 130px;
-      height: 6px;
-      background: #253445;
-      border: 1px solid #485b72;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .boot-bar-fill {
-      width: 40%;
-      height: 100%;
-      background: #9fb7cf;
-      animation: cartridgeSlide 1.1s ease-in-out infinite;
-    }
-
-    @keyframes cartridgeSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(350%); }
-    }
-
     .boot-start-btn {
-      display: none;
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #eef3f8;
       background: #33465c;
       border: 2px solid #8ea8c3;
       border-radius: 5px;
-      padding: 6px 20px;
+      padding: 8px 24px;
       cursor: pointer;
       box-shadow: 0 3px 0 #1f2d3d;
     }
@@ -285,8 +247,21 @@
       box-shadow: 0 1px 0 #1f2d3d;
     }
 
-    .boot-overlay.ready .boot-bar { display: none; }
-    .boot-overlay.ready .boot-start-btn { display: inline-block; }
+    .boot-loading-text {
+      display: none;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #eef3f8;
+    }
+
+    .boot-overlay.loading .boot-start-btn {
+      display: none;
+    }
+
+    .boot-overlay.loading .boot-loading-text {
+      display: block;
+    }
 
     /* 설정 & 키 설명 오버레이 */
     .screen-overlay {
@@ -712,12 +687,10 @@
       <div class="screen-frame" id="screen-frame">
         <div id="game"></div>
 
-        <!-- LOADING CARTRIDGE... 커스텀 부팅 화면 -->
+        <!-- 시작 / 로딩 오버레이 -->
         <div class="boot-overlay" id="boot-overlay">
-          <div class="boot-brand">DR-HOO HANDHELD</div>
-          <div class="boot-status" id="boot-status">LOADING CARTRIDGE...</div>
-          <div class="boot-bar"><div class="boot-bar-fill"></div></div>
-          <button class="boot-start-btn" id="boot-start-btn" type="button">▶ POWER ON</button>
+          <button class="boot-start-btn" id="boot-start-btn" type="button">GAME START</button>
+          <div class="boot-loading-text">LOADING CARTRIDGE...</div>
         </div>
 
         <!-- 설정 오버레이 -->
@@ -812,37 +785,44 @@
       document.getElementById('help-btn').style.display = 'none';
     }
 
-    // ===== 커스텀 LOADING CARTRIDGE... 부팅 오버레이 제어 =====
+    // ===== 시작 / 로딩 오버레이 제어 (깜빡임 제거) =====
     const bootOverlay = document.getElementById('boot-overlay');
-    const bootStatus = document.getElementById('boot-status');
     const bootStartBtn = document.getElementById('boot-start-btn');
     let gameStarted = false;
+    let pendingStart = false;
 
     function hideBootOverlay() {
       gameStarted = true;
+      pendingStart = false;
       bootOverlay.classList.add('hidden');
     }
 
-    // EmulatorJS 시작 버튼이 준비되면 POWER ON 버튼 표시
-    const waitEjsStart = setInterval(() => {
+    function triggerEjsStart() {
       const ejsBtn = document.querySelector('#game .ejs_start_button');
       if (ejsBtn) {
-        clearInterval(waitEjsStart);
-        bootStatus.textContent = selected.title;
-        bootOverlay.classList.add('ready');
+        pendingStart = false;
+        ejsBtn.click();
+        return true;
       }
+      return false;
+    }
+
+    const waitEjsStart = setInterval(() => {
       if (window.EJS_emulator && window.EJS_emulator.started) {
         clearInterval(waitEjsStart);
         hideBootOverlay();
+        return;
       }
-    }, 120);
+      if (pendingStart && triggerEjsStart()) {
+        clearInterval(waitEjsStart);
+      }
+    }, 80);
 
     bootStartBtn.addEventListener('click', () => {
       bootStartBtn.blur();
-      bootOverlay.classList.remove('ready');
-      bootStatus.textContent = 'LOADING CARTRIDGE...';
-      const ejsBtn = document.querySelector('#game .ejs_start_button');
-      if (ejsBtn) ejsBtn.click();
+      bootOverlay.classList.add('loading');
+      pendingStart = true;
+      triggerEjsStart();
     });
 
     // ===== 설정 & 키 설명 오버레이 =====
@@ -946,11 +926,11 @@
       hideBootOverlay();
     };
 
-    // ===== 통합 GBA 입력 매니저 (웹/모바일 100% 동일 작동 + 최소 입력 유지 보정) =====
+    // ===== 통합 GBA 입력 매니저 =====
     const MIN_HOLD_MS = 55;
-    const activeSources = {};   // idx -> Set of source ids
-    const pressTimes = {};      // idx -> timestamp
-    const releaseTimers = {};   // idx -> timeout id
+    const activeSources = {};
+    const pressTimes = {};
+    const releaseTimers = {};
 
     function sendRawGba(idx, value) {
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
@@ -1016,7 +996,7 @@
 
     window.addEventListener('blur', releaseAllInputs);
 
-    // 1) 슬라이드·대각선 지원 십자키 (D-PAD)
+    // 1) 십자키 (슬라이드·대각선 지원)
     const dpadZone = document.getElementById('dpad-zone');
     const dpadState = { 4: false, 5: false, 6: false, 7: false };
     let dpadPointerId = null;
@@ -1087,7 +1067,7 @@
       if (e.pointerId === dpadPointerId) releaseDpad();
     });
 
-    // 2) 일반 버튼 (A, B, L, R, SELECT, START) — 마우스·멀티터치 완벽 지원
+    // 2) 일반 버튼 (A, B, L, R, SELECT, START)
     document.querySelectorAll('[data-btn]').forEach(btn => {
       const idx = btn.dataset.btn;
 
@@ -1107,27 +1087,26 @@
       btn.addEventListener('lostpointercapture', endPtr);
     });
 
-    // 3) PC 키보드 매핑 (e.code 기반: 한/영 IME·CapsLock 무관하게 100% 작동)
+    // 3) PC 키보드 매핑
     const codeToBtn = {
       'ArrowUp': '4',
       'ArrowDown': '5',
       'ArrowLeft': '6',
       'ArrowRight': '7',
-      'KeyZ': '0',        // B
-      'KeyX': '8',        // A
-      'KeyA': '10',       // L
-      'KeyS': '11',       // R
-      'ShiftLeft': '2',   // SELECT
-      'ShiftRight': '2',  // SELECT
-      'Enter': '3'        // START
+      'KeyZ': '0',
+      'KeyX': '8',
+      'KeyA': '10',
+      'KeyS': '11',
+      'ShiftLeft': '2',
+      'ShiftRight': '2',
+      'Enter': '3'
     };
 
     window.addEventListener('keydown', (e) => {
       const idx = codeToBtn[e.code];
       if (idx === undefined) return;
 
-      // 아직 POWER ON 전이라면 Enter로 바로 부팅
-      if (!gameStarted && e.code === 'Enter' && bootOverlay.classList.contains('ready')) {
+      if (!gameStarted && e.code === 'Enter' && !bootOverlay.classList.contains('loading')) {
         e.preventDefault();
         bootStartBtn.click();
         return;
