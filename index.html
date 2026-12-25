@@ -2,188 +2,265 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>DR. HOO — Interactive GBA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR. HOO — GAME ARCHIVE</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
+    :root {
+      --bg: #eae8e1;
+      --surface: #f7f6f2;
+      --ink: #181818;
+      --muted: #66655f;
+      --accent: #d93829;
+      --border: 1.5px solid #181818;
     }
 
-    html, body {
-      background-color: #111114;
-      color: #f4f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overscroll-behavior: none; /* 당겨서 새로고침 방지 */
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      background-color: var(--bg);
+      background-image: radial-gradient(#c9c6bc 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      min-height: 100dvh;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* 2000년대 포털 느낌의 깔끔한 상단 바 */
+    header {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 5px 10px;
+      letter-spacing: 0.06em;
+    }
+
+    /* 정사각형 앨범 자켓 그리드 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--ink);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .card:hover:not(.locked) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .card:active:not(.locked) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .card.locked {
+      opacity: 0.65;
+      cursor: default;
+      box-shadow: 2px 2px 0 #8a8880;
+    }
+
+    /* 정사각형 1:1 썸네일 영역 */
+    .cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #202024;
+      border-bottom: var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 이미지가 없을 때 뜨는 레트로 카트리지 기본 디자인 */
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100dvh;
-      padding: 16px 12px 32px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    header h1 {
-      font-size: 1.3rem;
-      letter-spacing: 0.12em;
-      font-weight: 800;
-    }
-
-    header p {
-      font-size: 0.8rem;
-      color: #9a9aa6;
-      margin-top: 2px;
-    }
-
-    .console-frame {
-      width: 100%;
-      max-width: 720px;
-      background: #1c1c22;
-      border: 2px solid #2e2e38;
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-
-    .screen-wrapper {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-      touch-action: none; /* 게임 화면 내 줌·스크롤 완전 차단 */
-    }
-
-    #game {
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-
-    .controls-hint {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: #888896;
+      justify-content: center;
+      color: #eae8e1;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1e1e22,
+        #1e1e22 10px,
+        #25252b 10px,
+        #25252b 20px
+      );
+      padding: 16px;
       text-align: center;
     }
 
-    .promo-section {
-      width: 100%;
-      max-width: 720px;
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .promo-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #888896;
+    .cover-placeholder .vol {
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      border: 1px solid #52525b;
+      padding: 2px 8px;
       margin-bottom: 10px;
     }
 
-    .links {
+    .cover-placeholder .label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .play-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .meta {
+      padding: 12px 14px;
+    }
+
+    .meta-top {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .links a {
-      text-decoration: none;
-      color: #f4f4f6;
-      background: #22222a;
-      border: 1px solid #353542;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .meta h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
     }
 
-    /* 모바일 세로 화면 최적화: 가상 패드가 화면을 가리지 않도록 세로 공간 확보 */
-    @media (max-width: 600px) {
-      body {
-        padding: 10px 8px 24px;
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
       }
       header {
-        margin-bottom: 8px;
+        padding: 14px 16px;
       }
-      .console-frame {
-        padding: 6px;
-        border-radius: 12px;
+      .brand h1 {
+        font-size: 1.25rem;
       }
-      .screen-wrapper {
-        aspect-ratio: auto;
-        height: 74dvh;
+      .meta {
+        padding: 10px;
       }
-      .controls-hint {
-        display: none;
+      .meta h2 {
+        font-size: 0.88rem;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>DR. HOO</h1>
-    <p>Play the game &amp; listen to the soundtrack</p>
-  </header>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>DR. HOO</h1>
+        <p>INTERACTIVE GAME &amp; SOUND ARCHIVE</p>
+      </div>
+      <div class="status-badge" id="count-badge">VOL. 01</div>
+    </header>
 
-  <main class="console-frame">
-    <div class="screen-wrapper">
-      <div id="game"></div>
-    </div>
-    <p class="controls-hint">PC 조작: 방향키 / Z(B) / X(A) / Enter(Start)</p>
-  </main>
+    <main class="grid" id="game-grid"></main>
 
-  <section class="promo-section">
-    <p class="promo-title">Listen &amp; Follow</p>
-    <div class="links">
-      <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music</a>
-      <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-  </section>
+    <footer>© 2026 DR. HOO — BEST PLAYED WITH SOUND ON</footer>
+  </div>
 
+  <script src="games.js"></script>
   <script>
-    EJS_player = '#game';
-    EJS_core = 'gba';
-    EJS_gameUrl = 'game.gba';
-    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-    EJS_color = '#00d4ff';
-    EJS_startOnLoaded = false;
-    EJS_Buttons = {
-      playPause: true,
-      restart: true,
-      mute: true,
-      settings: true,
-      fullscreen: true,
-      saveState: false,
-      loadState: false,
-      screenRecord: false,
-      gamepad: false,
-      cheat: false,
-      volume: true,
-      saveSavFiles: false,
-      loadSavFiles: false,
-      quickSave: false,
-      quickLoad: false,
-      screenshot: false,
-      cacheManager: false
-    };
+    const grid = document.getElementById('game-grid');
+    const playableCount = GAMES.filter(g => g.rom).length;
+    document.getElementById('count-badge').textContent = `ONLINE // ${playableCount} CARTRIDGE${playableCount > 1 ? 'S' : ''}`;
+
+    GAMES.forEach(game => {
+      const isLocked = !game.rom;
+      const card = document.createElement(isLocked ? 'div' : 'a');
+      card.className = isLocked ? 'card locked' : 'card';
+      if (!isLocked) {
+        card.href = `play.html?id=${encodeURIComponent(game.id)}`;
+      }
+
+      const coverHtml = game.cover
+        ? `<img src="${game.cover}" alt="${game.title}" />`
+        : `<div class="cover-placeholder">
+             <span class="vol">NO.${game.id}</span>
+             <span class="label">${game.title}</span>
+           </div>`;
+
+      card.innerHTML = `
+        <div class="cover">
+          ${coverHtml}
+          ${!isLocked ? '<span class="play-pill">PLAY ▶</span>' : ''}
+        </div>
+        <div class="meta">
+          <div class="meta-top">
+            <span>#${game.id}</span>
+            <span>${game.tag}</span>
+          </div>
+          <h2>${game.title}</h2>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
   </script>
-  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
 </html>

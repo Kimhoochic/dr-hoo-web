@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>PLAY — DR. HOO</title>
+  <style>
+    :root {
+      --bg: #eae8e1;
+      --surface: #f7f6f2;
+      --ink: #181818;
+      --muted: #66655f;
+      --border: 1.5px solid #181818;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      background-image: radial-gradient(#c9c6bc 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overscroll-behavior: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100dvh;
+      padding: 16px 12px 32px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .back-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .game-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .console-frame {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 12px;
+    }
+
+    .screen-wrapper {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #000;
+      border: var(--border);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #game {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .controls-hint {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 20px; }
+      .console-frame { padding: 6px; box-shadow: 3px 3px 0 var(--ink); }
+      .screen-wrapper { aspect-ratio: auto; height: 76dvh; }
+      .controls-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="index.html" class="back-btn">← ARCHIVE</a>
+    <div class="game-title" id="title-display">LOADING...</div>
+  </div>
+
+  <main class="console-frame">
+    <div class="screen-wrapper">
+      <div id="game"></div>
+    </div>
+    <p class="controls-hint">PC: 방향키 / Z(B) / X(A) / Enter(Start)</p>
+  </main>
+
+  <script src="games.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const selected = GAMES.find(g => g.id === id) || GAMES[0];
+
+    document.title = `${selected.title} — DR. HOO`;
+    document.getElementById('title-display').textContent = `#${selected.id} ${selected.title}`;
+
+    EJS_player = '#game';
+    EJS_core = 'gba';
+    EJS_gameUrl = selected.rom;
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    EJS_color = '#d93829';
+    EJS_startOnLoaded = false;
+    EJS_Buttons = {
+      playPause: true, restart: true, mute: true, settings: true, fullscreen: true,
+      saveState: false, loadState: false, screenRecord: false, gamepad: false,
+      cheat: false, volume: true, saveSavFiles: false, loadSavFiles: false,
+      quickSave: false, quickLoad: false, screenshot: false, cacheManager: false
+    };
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
