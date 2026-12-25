@@ -1,265 +1,428 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DR. HOO — GAME ARCHIVE</title>
+  <title>DR-HOO — GAME AND MUSIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eae8e1;
-      --surface: #f7f6f2;
-      --ink: #181818;
-      --muted: #66655f;
-      --accent: #d93829;
-      --border: 1.5px solid #181818;
+      --bg-page: #f3f6f9;
+      --grid-line: #e4eaf1;
+      --surface: #f7f9fc;
+      --navy: #33465c;
+      --navy-dark: #253445;
+      --slate-soft: #d5dfe9;
+      --slate-mid: #aebecd;
+      --slate-muted: #708499;
+      --card-locked-bg: #e1e8f0;
+      --slot-dash: #cfd9e3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg);
-      background-image: radial-gradient(#c9c6bc 1px, transparent 1px);
-      background-size: 16px 16px;
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--navy);
+      font-family: 'Space Mono', monospace;
       min-height: 100dvh;
-      padding: 28px 16px 60px;
+      padding: 28px 18px 60px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* 2000년대 포털 느낌의 깔끔한 상단 바 */
+    /* 상단 헤더 (배경 채움 없이 깔끔한 라인형) */
     header {
-      background: var(--surface);
-      border: var(--border);
-      box-shadow: 4px 4px 0 var(--ink);
-      padding: 18px 22px;
-      margin-bottom: 28px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 0;
+      margin-bottom: 30px;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 10px;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand-text h1 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 2.05rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .brand-text p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      font-weight: 900;
+      color: var(--navy);
+      margin-top: 6px;
     }
 
-    .brand p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
+    /* 네모 프레임 픽셀 아바타 */
+    .avatar-box {
+      width: 58px;
+      height: 58px;
+      border: 3px solid var(--navy);
+      background: #f7f9fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      image-rendering: pixelated;
     }
 
-    .status-badge {
-      font-size: 0.75rem;
-      background: var(--ink);
-      color: var(--surface);
-      padding: 5px 10px;
-      letter-spacing: 0.06em;
+    .avatar-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    /* 정사각형 앨범 자켓 그리드 */
+    /* GAMES / MUSICS 탭 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: -3px;
+    }
+
+    .tab-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 10px 22px 11px;
+      border: 3px solid var(--navy);
+      border-bottom: 3px solid var(--navy);
+      background: var(--slate-soft);
+      color: var(--navy);
+      cursor: pointer;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      transition: background 0.12s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #e3ebf3;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-page);
+      border-bottom-color: var(--bg-page);
+      font-weight: 700;
+    }
+
+    /* 3열 게임 그리드 */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 24px;
     }
 
     .card {
-      background: var(--surface);
-      border: var(--border);
-      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--navy);
+      border: 4px solid var(--navy);
+      border-radius: 6px;
       text-decoration: none;
-      color: inherit;
+      color: #fff;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 0 rgba(51, 70, 92, 0.18);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .card:hover:not(.locked) {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 rgba(51, 70, 92, 0.22);
     }
 
     .card:active:not(.locked) {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--ink);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 rgba(51, 70, 92, 0.2);
     }
 
-    .card.locked {
-      opacity: 0.65;
-      cursor: default;
-      box-shadow: 2px 2px 0 #8a8880;
-    }
-
-    /* 정사각형 1:1 썸네일 영역 */
-    .cover {
+    .card-thumb {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #202024;
-      border-bottom: var(--border);
-      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #c8d2dc;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-bottom: 3px solid var(--navy);
     }
 
-    .cover img {
+    .card-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      image-rendering: pixelated;
     }
 
-    /* 이미지가 없을 때 뜨는 레트로 카트리지 기본 디자인 */
-    .cover-placeholder {
-      width: 100%;
-      height: 100%;
+    .card-footer {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--navy);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+
+    .play-label {
+      font-size: 0.8rem;
+      opacity: 0.95;
+    }
+
+    /* 커밍순 카드 */
+    .card.locked {
+      background: var(--card-locked-bg);
+      border: 3px solid var(--slate-mid);
+      color: var(--slate-muted);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .card.locked .card-thumb {
+      background: #dde5ee;
+      border-bottom: 2px solid #c3d0de;
+    }
+
+    .card.locked .card-footer {
+      background: var(--card-locked-bg);
+      color: var(--slate-muted);
+      justify-content: flex-start;
+    }
+
+    .lock-icon {
+      width: 44px;
+      height: 44px;
+      image-rendering: pixelated;
+    }
+
+    /* 빈 점선 슬롯 */
+    .slot-empty {
+      border: 2.5px dashed var(--slot-dash);
+      border-radius: 6px;
+      min-height: 220px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* MUSICS 탭 (전체 COMING SOON) */
+    .musics-panel {
+      display: none;
+      border: 3px solid var(--slate-mid);
+      background: rgba(225, 232, 240, 0.65);
+      border-radius: 8px;
+      min-height: 360px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #eae8e1;
-      background: repeating-linear-gradient(
-        -45deg,
-        #1e1e22,
-        #1e1e22 10px,
-        #25252b 10px,
-        #25252b 20px
-      );
-      padding: 16px;
+      gap: 14px;
+      color: var(--slate-muted);
       text-align: center;
+      padding: 40px 20px;
     }
 
-    .cover-placeholder .vol {
-      font-size: 0.72rem;
-      color: #a1a1aa;
-      border: 1px solid #52525b;
-      padding: 2px 8px;
-      margin-bottom: 10px;
+    .musics-panel.active {
+      display: flex;
     }
 
-    .cover-placeholder .label {
-      font-size: 1.05rem;
-      font-weight: 800;
+    .musics-panel h2 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .musics-panel p {
+      font-size: 0.82rem;
       letter-spacing: 0.05em;
     }
 
-    .play-pill {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border: 1.5px solid var(--ink);
-    }
+    .hidden { display: none !important; }
 
-    .meta {
-      padding: 12px 14px;
-    }
-
-    .meta-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .meta h2 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    footer {
-      margin-top: 44px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
-      header {
-        padding: 14px 16px;
-      }
-      .brand h1 {
-        font-size: 1.25rem;
-      }
-      .meta {
-        padding: 10px;
-      }
-      .meta h2 {
-        font-size: 0.88rem;
-      }
+      .brand-text h1 { font-size: 1.55rem; }
+      .brand-text p { font-size: 0.68rem; }
+      .avatar-box { width: 48px; height: 48px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 14px 9px; }
+      .card-footer { font-size: 0.72rem; padding: 9px 10px; }
+      .slot-empty { min-height: 155px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <h1>DR. HOO</h1>
-        <p>INTERACTIVE GAME &amp; SOUND ARCHIVE</p>
+      <div class="brand-wrap">
+        <div class="brand-text">
+          <h1>DR-HOO</h1>
+          <p>GAME AND MUSIC</p>
+        </div>
+        <!-- 입 없고 선글라스 낀 닥터후 픽셀 아바타 -->
+        <div class="avatar-box" aria-label="DR-HOO avatar">
+          <svg viewBox="0 0 24 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" fill="#f7f9fc"/>
+            <!-- 머리 외곽 & 탈모 옆머리 -->
+            <rect x="9" y="3" width="6" height="1" fill="#33465c"/>
+            <rect x="7" y="4" width="2" height="1" fill="#33465c"/>
+            <rect x="15" y="4" width="2" height="1" fill="#33465c"/>
+            <rect x="6" y="5" width="1" height="2" fill="#33465c"/>
+            <rect x="17" y="5" width="1" height="2" fill="#33465c"/>
+            <!-- 옆머리 숱 -->
+            <rect x="5" y="7" width="2" height="4" fill="#33465c"/>
+            <rect x="17" y="7" width="2" height="4" fill="#33465c"/>
+            <!-- 귀 -->
+            <rect x="18" y="11" width="1" height="2" fill="#33465c"/>
+            <!-- 선글라스 -->
+            <rect x="6" y="10" width="12" height="1" fill="#33465c"/>
+            <rect x="6" y="11" width="5" height="3" fill="#33465c"/>
+            <rect x="13" y="11" width="5" height="3" fill="#33465c"/>
+            <!-- 선글라스 빛 반사 -->
+            <rect x="7" y="11" width="1" height="1" fill="#f7f9fc"/>
+            <rect x="14" y="11" width="1" height="1" fill="#f7f9fc"/>
+            <!-- 얼굴 하관 (입 없음) -->
+            <rect x="6" y="14" width="1" height="3" fill="#33465c"/>
+            <rect x="17" y="14" width="1" height="3" fill="#33465c"/>
+            <rect x="7" y="17" width="1" height="1" fill="#33465c"/>
+            <rect x="16" y="17" width="1" height="1" fill="#33465c"/>
+            <rect x="8" y="18" width="8" height="1" fill="#33465c"/>
+            <!-- 목 & 심플한 셔츠 -->
+            <rect x="8" y="19" width="2" height="1" fill="#33465c"/>
+            <rect x="14" y="19" width="2" height="1" fill="#33465c"/>
+            <rect x="7" y="20" width="1" height="1" fill="#33465c"/>
+            <rect x="16" y="20" width="1" height="1" fill="#33465c"/>
+            <rect x="6" y="21" width="1" height="3" fill="#33465c"/>
+            <rect x="17" y="21" width="1" height="3" fill="#33465c"/>
+            <rect x="7" y="21" width="10" height="3" fill="#dde5ee"/>
+            <rect x="9" y="20" width="2" height="1" fill="#33465c"/>
+            <rect x="13" y="20" width="2" height="1" fill="#33465c"/>
+            <rect x="11" y="21" width="2" height="1" fill="#33465c"/>
+          </svg>
+        </div>
       </div>
-      <div class="status-badge" id="count-badge">VOL. 01</div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-games" type="button">GAMES</button>
+        <button class="tab-btn" id="tab-musics" type="button">MUSICS</button>
+      </nav>
     </header>
 
-    <main class="grid" id="game-grid"></main>
+    <main>
+      <section class="grid" id="games-section"></section>
 
-    <footer>© 2026 DR. HOO — BEST PLAYED WITH SOUND ON</footer>
+      <section class="musics-panel" id="musics-section">
+        <svg class="lock-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="2" width="6" height="1" fill="#708499"/>
+          <rect x="4" y="3" width="1" height="4" fill="#708499"/>
+          <rect x="11" y="3" width="1" height="4" fill="#708499"/>
+          <rect x="3" y="7" width="10" height="7" fill="#c3d0de"/>
+          <rect x="3" y="7" width="10" height="1" fill="#708499"/>
+          <rect x="3" y="13" width="10" height="1" fill="#708499"/>
+          <rect x="3" y="7" width="1" height="7" fill="#708499"/>
+          <rect x="12" y="7" width="1" height="7" fill="#708499"/>
+          <rect x="7" y="9" width="2" height="2" fill="#708499"/>
+          <rect x="7" y="11" width="2" height="1" fill="#708499"/>
+        </svg>
+        <h2>COMING SOON</h2>
+        <p>NEW SOUNDS ARE ON THE WAY.</p>
+      </section>
+    </main>
   </div>
 
   <script src="games.js"></script>
   <script>
-    const grid = document.getElementById('game-grid');
-    const playableCount = GAMES.filter(g => g.rom).length;
-    document.getElementById('count-badge').textContent = `ONLINE // ${playableCount} CARTRIDGE${playableCount > 1 ? 'S' : ''}`;
+    const gamesSection = document.getElementById('games-section');
+    const musicsSection = document.getElementById('musics-section');
+    const tabGames = document.getElementById('tab-games');
+    const tabMusics = document.getElementById('tab-musics');
 
+    const LOCK_SVG = `
+      <svg class="lock-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="2" width="6" height="1" fill="#708499"/>
+        <rect x="4" y="3" width="1" height="4" fill="#708499"/>
+        <rect x="11" y="3" width="1" height="4" fill="#708499"/>
+        <rect x="3" y="7" width="10" height="7" fill="#c8d4e0"/>
+        <rect x="3" y="7" width="10" height="1" fill="#708499"/>
+        <rect x="3" y="13" width="10" height="1" fill="#708499"/>
+        <rect x="3" y="7" width="1" height="7" fill="#708499"/>
+        <rect x="12" y="7" width="1" height="7" fill="#708499"/>
+        <rect x="7" y="9" width="2" height="2" fill="#708499"/>
+      </svg>`;
+
+    // 게임 카드 렌더링
     GAMES.forEach(game => {
       const isLocked = !game.rom;
-      const card = document.createElement(isLocked ? 'div' : 'a');
-      card.className = isLocked ? 'card locked' : 'card';
+      const el = document.createElement(isLocked ? 'div' : 'a');
+      el.className = isLocked ? 'card locked' : 'card';
       if (!isLocked) {
-        card.href = `play.html?id=${encodeURIComponent(game.id)}`;
+        el.href = `play.html?id=${encodeURIComponent(game.id)}`;
       }
 
-      const coverHtml = game.cover
-        ? `<img src="${game.cover}" alt="${game.title}" />`
-        : `<div class="cover-placeholder">
-             <span class="vol">NO.${game.id}</span>
-             <span class="label">${game.title}</span>
-           </div>`;
-
-      card.innerHTML = `
-        <div class="cover">
-          ${coverHtml}
-          ${!isLocked ? '<span class="play-pill">PLAY ▶</span>' : ''}
-        </div>
-        <div class="meta">
-          <div class="meta-top">
-            <span>#${game.id}</span>
-            <span>${game.tag}</span>
+      if (isLocked) {
+        el.innerHTML = `
+          <div class="card-thumb">${LOCK_SVG}</div>
+          <div class="card-footer"><span>${game.title}</span></div>
+        `;
+      } else {
+        const thumbContent = game.cover
+          ? `<img src="${game.cover}" alt="${game.title}" onerror="this.style.display='none';" />`
+          : '';
+        el.innerHTML = `
+          <div class="card-thumb">${thumbContent}</div>
+          <div class="card-footer">
+            <span>${game.title}</span>
+            <span class="play-label">PLAY ▶</span>
           </div>
-          <h2>${game.title}</h2>
-        </div>
-      `;
-      grid.appendChild(card);
+        `;
+      }
+      gamesSection.appendChild(el);
+    });
+
+    // 남은 칸을 점선 빈 슬롯으로 채우기
+    const emptyCount = Math.max(0, TOTAL_SLOTS - GAMES.length);
+    for (let i = 0; i < emptyCount; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'slot-empty';
+      gamesSection.appendChild(slot);
+    }
+
+    // 탭 전환
+    tabGames.addEventListener('click', () => {
+      tabGames.classList.add('active');
+      tabMusics.classList.remove('active');
+      gamesSection.classList.remove('hidden');
+      musicsSection.classList.remove('active');
+    });
+
+    tabMusics.addEventListener('click', () => {
+      tabMusics.classList.add('active');
+      tabGames.classList.remove('active');
+      gamesSection.classList.add('hidden');
+      musicsSection.classList.add('active');
     });
   </script>
 </body>

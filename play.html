@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>PLAY — DR. HOO</title>
+  <title>PLAY — DR-HOO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eae8e1;
-      --surface: #f7f6f2;
-      --ink: #181818;
-      --muted: #66655f;
-      --border: 1.5px solid #181818;
+      --bg-page: #f3f6f9;
+      --grid-line: #e4eaf1;
+      --shell: #c7d3e0;
+      --shell-light: #d7e1ec;
+      --shell-shadow: #9fb0c2;
+      --navy: #33465c;
+      --btn-bg: #485b72;
+      --btn-dark: #2c3b4c;
+      --btn-active: #253445;
     }
 
     * {
@@ -24,127 +31,535 @@
     }
 
     html, body {
-      background-color: var(--bg);
-      background-image: radial-gradient(#c9c6bc 1px, transparent 1px);
-      background-size: 16px 16px;
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--navy);
+      font-family: 'Space Mono', monospace;
       overscroll-behavior: none;
     }
 
     body {
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100dvh;
-      padding: 16px 12px 32px;
+      justify-content: center;
+      padding: 20px 12px 32px;
+      gap: 16px;
     }
 
-    .topbar {
+    /* PC와 모바일 모두 동일한 게임기 본체 */
+    .handheld {
       width: 100%;
-      max-width: 720px;
+      max-width: 430px;
+      background: var(--shell);
+      border: 3px solid var(--navy);
+      border-radius: 18px 18px 26px 26px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(37, 52, 69, 0.16), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+
+    /* 상단 바 (← GAMES + 게임 제목) */
+    .handheld-header {
+      background: var(--shell);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
+      border-bottom: 3px solid #161c24;
     }
 
     .back-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.78rem;
       text-decoration: none;
-      color: var(--ink);
-      background: var(--surface);
-      border: var(--border);
-      box-shadow: 3px 3px 0 var(--ink);
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      color: var(--navy);
+      background: #eef3f8;
+      border: 2px solid var(--navy);
+      border-radius: 4px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 0 var(--navy);
+      transition: transform 0.08s ease;
     }
 
     .back-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
+      transform: translateY(2px);
+      box-shadow: none;
     }
 
     .game-title {
-      font-size: 0.95rem;
-      font-weight: 800;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.9rem;
+      color: var(--navy);
       letter-spacing: 0.04em;
     }
 
-    .console-frame {
-      width: 100%;
-      max-width: 720px;
-      background: var(--surface);
-      border: var(--border);
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 12px;
+    /* 게임 화면 베젤 */
+    .screen-bezel {
+      background: #141920;
+      padding: 10px 10px 12px;
     }
 
-    .screen-wrapper {
+    .screen-frame {
       width: 100%;
       aspect-ratio: 3 / 2;
       background: #000;
-      border: var(--border);
+      border: 2px solid #2c3847;
       overflow: hidden;
+      position: relative;
       touch-action: none;
     }
 
     #game {
       width: 100%;
       height: 100%;
+    }
+
+    /* EmulatorJS 기본 모바일 오버레이 숨김 (커스텀 게임기 버튼 사용) */
+    .ejs_virtualGamepad_parent,
+    .ejs_virtualGamepad_button {
+      display: none !important;
+    }
+
+    /* 컨트롤러 영역 (나사 점 없음) */
+    .control-deck {
+      background: linear-gradient(180deg, #cad6e3 0%, #bccad8 100%);
+      padding: 0 18px 26px;
+      position: relative;
+    }
+
+    /* L / R 숄더 버튼 */
+    .shoulder-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 -18px 22px;
+    }
+
+    .btn-shoulder {
+      width: 34%;
+      height: 36px;
+      background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
+      color: #eef3f8;
+      border: 2px solid var(--btn-dark);
+      border-top: none;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--btn-dark);
       touch-action: none;
     }
 
-    .controls-hint {
-      margin-top: 10px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
+    .btn-shoulder.left {
+      border-left: none;
+      border-bottom-right-radius: 14px;
     }
 
-    @media (max-width: 600px) {
-      body { padding: 10px 8px 20px; }
-      .console-frame { padding: 6px; box-shadow: 3px 3px 0 var(--ink); }
-      .screen-wrapper { aspect-ratio: auto; height: 76dvh; }
-      .controls-hint { display: none; }
+    .btn-shoulder.right {
+      border-right: none;
+      border-bottom-left-radius: 14px;
+    }
+
+    .btn-shoulder.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-dark);
+      background: var(--btn-active);
+    }
+
+    /* 메인 버튼 행 (십자키 + B/A) */
+    .main-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px 26px;
+    }
+
+    /* 십자키 (D-PAD) */
+    .dpad-well {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: rgba(159, 176, 194, 0.45);
+      box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dpad {
+      position: relative;
+      width: 106px;
+      height: 106px;
+    }
+
+    .dpad-btn {
+      position: absolute;
+      background: var(--btn-bg);
+      border: 2px solid var(--btn-dark);
+      color: #253445;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      touch-action: none;
+    }
+
+    .dpad-btn.up {
+      top: 0; left: 34px; width: 38px; height: 38px;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.18);
+    }
+    .dpad-btn.down {
+      bottom: 0; left: 34px; width: 38px; height: 38px;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 3px 0 var(--btn-dark);
+    }
+    .dpad-btn.left {
+      top: 34px; left: 0; width: 38px; height: 38px;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      box-shadow: 0 3px 0 var(--btn-dark);
+    }
+    .dpad-btn.right {
+      top: 34px; right: 0; width: 38px; height: 38px;
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+      box-shadow: 0 3px 0 var(--btn-dark);
+    }
+
+    .dpad-center {
+      position: absolute;
+      top: 34px; left: 34px;
+      width: 38px; height: 38px;
+      background: var(--btn-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .dpad-center::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(37, 52, 69, 0.25);
+    }
+
+    .dpad-btn.pressed {
+      background: var(--btn-active);
+      color: #dce6f0;
+    }
+
+    /* B / A 버튼 영역 */
+    .ab-well {
+      width: 138px;
+      height: 76px;
+      border-radius: 40px;
+      background: rgba(159, 176, 194, 0.45);
+      box-shadow: inset 0 2px 5px rgba(37, 52, 69, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 11px;
+      transform: rotate(-22deg);
+    }
+
+    .btn-round {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
+      border: 2px solid var(--btn-dark);
+      color: #eef3f8;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--btn-dark);
+      transform: rotate(22deg);
+      touch-action: none;
+    }
+
+    .btn-round.pressed {
+      transform: rotate(22deg) translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-dark);
+      background: var(--btn-active);
+    }
+
+    /* SELECT / START 버튼 */
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .meta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pill {
+      width: 48px;
+      height: 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
+      border: 2px solid var(--btn-dark);
+      box-shadow: 0 3px 0 var(--btn-dark);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .btn-pill.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-dark);
+      background: var(--btn-active);
+    }
+
+    .meta-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+    }
+
+    /* 게임별 키 설명 박스 */
+    .controls-card {
+      width: 100%;
+      max-width: 430px;
+      background: #f7f9fc;
+      border: 2.5px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .controls-card h2 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--shell);
+      color: var(--navy);
+    }
+
+    .controls-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.78rem;
+    }
+
+    .controls-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .key-badge {
+      background: #e1e8f0;
+      border: 1.5px solid var(--navy);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--navy);
+    }
+
+    .key-desc {
+      font-weight: 700;
+      color: #4b6077;
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 10px 8px 24px;
+        justify-content: flex-start;
+      }
+      .handheld {
+        border-radius: 14px 14px 22px 22px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="index.html" class="back-btn">← ARCHIVE</a>
-    <div class="game-title" id="title-display">LOADING...</div>
+  <div class="handheld">
+    <div class="handheld-header">
+      <a href="index.html" class="back-btn">← GAMES</a>
+      <div class="game-title" id="title-display">LOADING...</div>
+    </div>
+
+    <div class="screen-bezel">
+      <div class="screen-frame">
+        <div id="game"></div>
+      </div>
+    </div>
+
+    <div class="control-deck">
+      <div class="shoulder-row">
+        <button class="btn-shoulder left" data-btn="10" type="button">L</button>
+        <button class="btn-shoulder right" data-btn="11" type="button">R</button>
+      </div>
+
+      <div class="main-controls">
+        <div class="dpad-well">
+          <div class="dpad">
+            <button class="dpad-btn up" data-btn="4" type="button" aria-label="Up">▲</button>
+            <button class="dpad-btn down" data-btn="5" type="button" aria-label="Down">▼</button>
+            <button class="dpad-btn left" data-btn="6" type="button" aria-label="Left">◀</button>
+            <button class="dpad-btn right" data-btn="7" type="button" aria-label="Right">▶</button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+
+        <div class="ab-well">
+          <button class="btn-round" data-btn="0" type="button">B</button>
+          <button class="btn-round" data-btn="8" type="button">A</button>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-wrap">
+          <button class="btn-pill" data-btn="2" type="button" aria-label="Select"></button>
+          <span class="meta-label">SELECT</span>
+        </div>
+        <div class="meta-wrap">
+          <button class="btn-pill" data-btn="3" type="button" aria-label="Start"></button>
+          <span class="meta-label">START</span>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <main class="console-frame">
-    <div class="screen-wrapper">
-      <div id="game"></div>
-    </div>
-    <p class="controls-hint">PC: 방향키 / Z(B) / X(A) / Enter(Start)</p>
-  </main>
+  <!-- 게임별 키 설명 -->
+  <section class="controls-card" id="controls-card">
+    <h2>CONTROLS</h2>
+    <ul class="controls-list" id="controls-list"></ul>
+  </section>
 
   <script src="games.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
-    const selected = GAMES.find(g => g.id === id) || GAMES[0];
+    const selected = GAMES.find(g => g.id === id && g.rom) || GAMES.find(g => g.rom) || GAMES[0];
 
-    document.title = `${selected.title} — DR. HOO`;
-    document.getElementById('title-display').textContent = `#${selected.id} ${selected.title}`;
+    document.title = `${selected.title} — DR-HOO`;
+    document.getElementById('title-display').textContent = selected.title;
 
+    // 게임별 키 설명 렌더링
+    const controlsList = document.getElementById('controls-list');
+    if (selected.controls && selected.controls.length > 0) {
+      selected.controls.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="key-badge">${item.btn}</span><span class="key-desc">${item.desc}</span>`;
+        controlsList.appendChild(li);
+      });
+    } else {
+      document.getElementById('controls-card').style.display = 'none';
+    }
+
+    // EmulatorJS 설정
     EJS_player = '#game';
     EJS_core = 'gba';
     EJS_gameUrl = selected.rom;
     EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-    EJS_color = '#d93829';
+    EJS_color = '#33465c';
     EJS_startOnLoaded = false;
+    EJS_VirtualGamepadSettings = [];
+    EJS_defaultControls = {
+      0: {
+        0: { value: 'z' },      // B
+        2: { value: 'shift' },  // SELECT
+        3: { value: 'enter' },  // START
+        4: { value: 'up arrow' },
+        5: { value: 'down arrow' },
+        6: { value: 'left arrow' },
+        7: { value: 'right arrow' },
+        8: { value: 'x' },      // A
+        10: { value: 'a' },     // L
+        11: { value: 's' }      // R
+      }
+    };
     EJS_Buttons = {
-      playPause: true, restart: true, mute: true, settings: true, fullscreen: true,
+      playPause: true, restart: true, mute: true, settings: false, fullscreen: true,
       saveState: false, loadState: false, screenRecord: false, gamepad: false,
       cheat: false, volume: true, saveSavFiles: false, loadSavFiles: false,
       quickSave: false, quickLoad: false, screenshot: false, cacheManager: false
     };
+
+    // 커스텀 게임기 버튼 -> EmulatorJS 입력 연동 (멀티터치 + 마우스 지원)
+    function sendGbaInput(btnIndex, pressed) {
+      if (window.EJS_emulator && window.EJS_emulator.gameManager) {
+        try {
+          window.EJS_emulator.gameManager.simulateInput(0, Number(btnIndex), pressed ? 1 : 0);
+        } catch (err) {}
+      }
+    }
+
+    const buttons = document.querySelectorAll('[data-btn]');
+    buttons.forEach(btn => {
+      const idx = btn.dataset.btn;
+
+      const press = (e) => {
+        e.preventDefault();
+        btn.classList.add('pressed');
+        sendGbaInput(idx, true);
+      };
+
+      const release = (e) => {
+        e.preventDefault();
+        if (btn.classList.contains('pressed')) {
+          btn.classList.remove('pressed');
+          sendGbaInput(idx, false);
+        }
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        btn.setPointerCapture(e.pointerId);
+        press(e);
+      });
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+    });
+
+    // PC 키보드 입력 시 화면 게임기 버튼도 함께 눌리는 시각 효과
+    const keyToBtn = {
+      'ArrowUp': '4', 'ArrowDown': '5', 'ArrowLeft': '6', 'ArrowRight': '7',
+      'z': '0', 'Z': '0', 'x': '8', 'X': '8',
+      'a': '10', 'A': '10', 's': '11', 'S': '11',
+      'Shift': '2', 'Enter': '3'
+    };
+
+    window.addEventListener('keydown', (e) => {
+      const idx = keyToBtn[e.key];
+      if (idx !== undefined) {
+        const el = document.querySelector(`[data-btn="${idx}"]`);
+        if (el) el.classList.add('pressed');
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const idx = keyToBtn[e.key];
+      if (idx !== undefined) {
+        const el = document.querySelector(`[data-btn="${idx}"]`);
+        if (el) el.classList.remove('pressed');
+      }
+    });
   </script>
   <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
