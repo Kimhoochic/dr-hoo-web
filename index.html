@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DR-HOO — GAME AND MUSIC</title>
+  <title>DR-HOO — GAMES AND MUSIC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,6 @@
       margin: 0 auto;
     }
 
-    /* 상단 헤더 */
     header {
       display: flex;
       justify-content: space-between;
@@ -45,7 +44,6 @@
       flex-wrap: wrap;
     }
 
-    /* 사진과 100% 동일한 로고 + 캐릭터 이미지 */
     .brand-wrap {
       display: flex;
       align-items: center;
@@ -58,7 +56,6 @@
       display: block;
     }
 
-    /* GAMES / MUSICS 탭 */
     .tabs {
       display: flex;
       gap: 8px;
@@ -89,7 +86,6 @@
       border-bottom-color: var(--bg-page);
     }
 
-    /* 3열 게임 그리드 */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -197,7 +193,7 @@
       background: rgba(255, 255, 255, 0.35);
     }
 
-    .musics-panel {
+    .music-panel {
       display: none;
       border: 2.5px solid var(--locked-border);
       background: rgba(220, 228, 238, 0.55);
@@ -212,9 +208,9 @@
       padding: 40px 20px;
     }
 
-    .musics-panel.active { display: flex; }
+    .music-panel.active { display: flex; }
 
-    .musics-panel h2 {
+    .music-panel h2 {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 1.8rem;
       font-weight: 700;
@@ -239,19 +235,19 @@
   <div class="container">
     <header>
       <div class="brand-wrap">
-        <img src="logo.png" alt="DR-HOO GAME AND MUSIC" class="brand-logo" />
+        <img src="logo.png" alt="DR-HOO GAMES AND MUSIC" class="brand-logo" />
       </div>
 
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" id="tab-games" type="button">GAMES</button>
-        <button class="tab-btn" id="tab-musics" type="button">MUSICS</button>
+        <button class="tab-btn" id="tab-music" type="button">MUSIC</button>
       </nav>
     </header>
 
     <main>
       <section class="grid" id="games-section"></section>
 
-      <section class="musics-panel" id="musics-section">
+      <section class="music-panel" id="music-section">
         <svg class="lock-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
           <rect x="5" y="2" width="6" height="1" fill="#708499"/>
           <rect x="4" y="3" width="1" height="4" fill="#708499"/>
@@ -271,9 +267,9 @@
   <script src="games.js"></script>
   <script>
     const gamesSection = document.getElementById('games-section');
-    const musicsSection = document.getElementById('musics-section');
+    const musicSection = document.getElementById('music-section');
     const tabGames = document.getElementById('tab-games');
-    const tabMusics = document.getElementById('tab-musics');
+    const tabMusic = document.getElementById('tab-music');
 
     const LOCK_SVG = `
       <svg class="lock-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
@@ -340,16 +336,16 @@
 
     tabGames.addEventListener('click', () => {
       tabGames.classList.add('active');
-      tabMusics.classList.remove('active');
+      tabMusic.classList.remove('active');
       gamesSection.classList.remove('hidden');
-      musicsSection.classList.remove('active');
+      musicSection.classList.remove('active');
     });
 
-    tabMusics.addEventListener('click', () => {
-      tabMusics.classList.add('active');
+    tabMusic.addEventListener('click', () => {
+      tabMusic.classList.add('active');
       tabGames.classList.remove('active');
       gamesSection.classList.add('hidden');
-      musicsSection.classList.add('active');
+      musicSection.classList.add('active');
     });
   </script>
 </body>

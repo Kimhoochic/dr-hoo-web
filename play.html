@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>PLAY — DR-HOO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,16 +39,15 @@
     body {
       min-height: 100dvh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 12px 32px;
-      gap: 16px;
+      padding: max(16px, env(safe-area-inset-top, 12px)) 12px max(16px, env(safe-area-inset-bottom, 12px));
     }
 
+    /* 웹·모바일 동일한 깔끔한 단일 게임기 레이아웃 */
     .handheld {
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       background: var(--shell);
       border: 3px solid var(--navy);
       border-radius: 18px 18px 26px 26px;
@@ -90,7 +89,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .game-title {
@@ -100,9 +99,9 @@
       letter-spacing: 0.05em;
     }
 
-    /* 모바일 전용 키 설명(?) 버튼 — PC에서는 숨김 */
+    /* 웹·모바일 공통 키 설명(?) 버튼 */
     .help-toggle {
-      display: none;
+      display: flex;
       width: 24px;
       height: 24px;
       border: 2px solid var(--navy);
@@ -116,7 +115,10 @@
       align-items: center;
       justify-content: center;
       opacity: 0.85;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
     }
+
+    .help-toggle:hover { opacity: 1; }
 
     .help-toggle.active {
       background: var(--navy);
@@ -187,7 +189,7 @@
       pointer-events: none !important;
     }
 
-    /* 설정 & 모바일 키 설명 오버레이 */
+    /* 설정 & 키 설명 오버레이 (웹·모바일 공통) */
     .screen-overlay {
       position: absolute;
       inset: 0;
@@ -258,16 +260,16 @@
       cursor: pointer;
     }
 
-    .mobile-controls-list {
+    .overlay-controls-list {
       list-style: none;
       width: 100%;
-      max-width: 240px;
+      max-width: 250px;
       display: grid;
       gap: 6px;
       font-size: 0.92rem;
     }
 
-    .mobile-controls-list li {
+    .overlay-controls-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -275,27 +277,46 @@
       padding-bottom: 4px;
     }
 
-    .mobile-controls-list .key-badge {
+    .key-badge {
       background: #2b3b4e;
-      border-color: #6b8199;
+      border: 1.5px solid #6b8199;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
       color: #eef3f8;
-      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .mobile-controls-list .key-desc {
+    .mini-dpad {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .key-desc {
+      font-weight: 700;
       color: #cbd7e4;
     }
 
     .control-deck {
       background: linear-gradient(180deg, #cbd7e4 0%, #bccad9 100%);
-      padding: 0 18px 26px;
+      padding: 0 18px 24px;
       touch-action: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
     }
 
     .shoulder-row {
       display: flex;
       justify-content: space-between;
-      margin: 0 -18px 22px;
+      margin: 0 -18px 20px;
     }
 
     .btn-shoulder {
@@ -336,7 +357,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 4px 26px;
+      padding: 4px 4px 24px;
     }
 
     .dpad-well {
@@ -367,9 +388,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
       touch-action: none;
       pointer-events: none;
+    }
+
+    .dpad-btn svg {
+      width: 10px;
+      height: 10px;
+      fill: currentColor;
+      display: block;
     }
 
     .dpad-btn.up {
@@ -389,7 +416,7 @@
     }
     .dpad-btn.right {
       top: 35px; right: 0; width: 38px; height: 38px;
-      border-left: none; border-radius: 6px 6px 6px 0;
+      border-left: none; border-radius: 0 6px 6px 0;
       box-shadow: 0 3px 0 var(--btn-dark);
     }
 
@@ -418,7 +445,7 @@
     }
 
     .ab-well {
-      width: 140px;
+      width: 138px;
       height: 76px;
       border-radius: 40px;
       background: rgba(154, 172, 191, 0.45);
@@ -470,8 +497,8 @@
     }
 
     .btn-pill {
-      width: 52px;
-      height: 18px;
+      width: 50px;
+      height: 17px;
       border-radius: 10px;
       background: linear-gradient(180deg, #566a82 0%, #3d4e63 100%);
       border: 2px solid var(--btn-dark);
@@ -493,104 +520,42 @@
       color: var(--navy);
     }
 
-    .controls-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border: 2.5px solid var(--navy);
-      border-radius: 8px;
-      padding: 13px 16px;
-    }
-
-    .controls-card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--shell);
-      color: var(--navy);
-    }
-
-    .controls-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.98rem;
-    }
-
-    .controls-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .key-badge {
-      background: #e1e8f0;
-      border: 1.5px solid var(--navy);
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-dpad {
-      width: 15px;
-      height: 15px;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .key-desc {
-      font-weight: 700;
-      color: #4b6077;
-    }
-
-    /* ===== 모바일 전용: 화면 완전 고정 (확대/스크롤/횡이동 차단) ===== */
+    /* ===== 모바일 전용: 상·하단 잘림 없이 화면 안에 딱 맞게 고정 ===== */
     @media (max-width: 600px) {
       html, body {
         position: fixed;
         inset: 0;
         width: 100%;
-        height: 100dvh;
+        height: 100%;
         overflow: hidden;
         touch-action: none;
         background: var(--shell);
       }
 
       body {
+        min-height: 0;
         padding: 0;
-        gap: 0;
         justify-content: stretch;
       }
 
       .handheld {
         max-width: 100%;
-        height: 100dvh;
+        height: 100%;
         border: none;
         border-radius: 0;
         box-shadow: none;
       }
 
       .handheld-header {
-        padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+        padding: 10px 14px;
       }
 
-      .help-toggle {
-        display: flex;
+      .screen-bezel {
+        padding: 8px 8px 10px;
       }
 
       .control-deck {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 0 20px max(22px, env(safe-area-inset-bottom));
+        padding: 0 20px 18px;
       }
 
       .shoulder-row {
@@ -602,35 +567,30 @@
       }
 
       .dpad-well {
-        width: 142px;
-        height: 142px;
+        width: 136px;
+        height: 136px;
       }
 
       .dpad {
-        width: 122px;
-        height: 122px;
+        width: 118px;
+        height: 118px;
       }
 
-      .dpad-btn.up { top: 0; left: 40px; width: 42px; height: 42px; }
-      .dpad-btn.down { bottom: 0; left: 40px; width: 42px; height: 42px; }
-      .dpad-btn.left { top: 40px; left: 0; width: 42px; height: 42px; }
-      .dpad-btn.right { top: 40px; right: 0; width: 42px; height: 42px; }
-      .dpad-center { top: 40px; left: 40px; width: 42px; height: 42px; }
+      .dpad-btn.up { top: 0; left: 39px; width: 40px; height: 40px; }
+      .dpad-btn.down { bottom: 0; left: 39px; width: 40px; height: 40px; }
+      .dpad-btn.left { top: 39px; left: 0; width: 40px; height: 40px; }
+      .dpad-btn.right { top: 39px; right: 0; width: 40px; height: 40px; }
+      .dpad-center { top: 39px; left: 39px; width: 40px; height: 40px; }
 
       .ab-well {
-        width: 148px;
-        height: 82px;
+        width: 144px;
+        height: 80px;
       }
 
       .btn-round {
-        width: 56px;
-        height: 56px;
-        font-size: 1.4rem;
-      }
-
-      /* 모바일에서는 하단 키 설명 카드를 숨겨 스크롤/밀림 완전 제거 */
-      .controls-card {
-        display: none !important;
+        width: 54px;
+        height: 54px;
+        font-size: 1.35rem;
       }
     }
   </style>
@@ -670,11 +630,11 @@
           </div>
         </div>
 
-        <!-- 모바일 전용 키 설명 오버레이 -->
+        <!-- 키 설명 오버레이 (웹·모바일 공통) -->
         <div class="screen-overlay" id="help-overlay">
           <div class="overlay-title">CONTROLS</div>
-          <ul class="mobile-controls-list" id="mobile-controls-list"></ul>
-          <button class="set-action-btn close-btn" id="btn-close-help" type="button" style="width:100%;max-width:240px;">CLOSE</button>
+          <ul class="overlay-controls-list" id="overlay-controls-list"></ul>
+          <button class="set-action-btn close-btn" id="btn-close-help" type="button" style="width:100%;max-width:250px;">CLOSE</button>
         </div>
       </div>
     </div>
@@ -688,10 +648,10 @@
       <div class="main-controls">
         <div class="dpad-well" id="dpad-zone">
           <div class="dpad">
-            <div class="dpad-btn up" data-dpad="4">▲</div>
-            <div class="dpad-btn down" data-dpad="5">▼</div>
-            <div class="dpad-btn left" data-dpad="6">◀</div>
-            <div class="dpad-btn right" data-dpad="7">▶</div>
+            <div class="dpad-btn up" data-dpad="4"><svg viewBox="0 0 10 10"><polygon points="5,1 9,8 1,8"/></svg></div>
+            <div class="dpad-btn down" data-dpad="5"><svg viewBox="0 0 10 10"><polygon points="5,9 9,2 1,2"/></svg></div>
+            <div class="dpad-btn left" data-dpad="6"><svg viewBox="0 0 10 10"><polygon points="1,5 8,1 8,9"/></svg></div>
+            <div class="dpad-btn right" data-dpad="7"><svg viewBox="0 0 10 10"><polygon points="9,5 2,1 2,9"/></svg></div>
             <div class="dpad-center"></div>
           </div>
         </div>
@@ -715,17 +675,10 @@
     </div>
   </div>
 
-  <!-- PC용 하단 키 설명 카드 -->
-  <section class="controls-card" id="controls-card">
-    <h2>CONTROLS</h2>
-    <ul class="controls-list" id="controls-list"></ul>
-  </section>
-
   <script src="games.js"></script>
   <script>
     const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
 
-    // iOS 핀치 줌 / 더블탭 줌 완전 차단
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
 
@@ -741,30 +694,21 @@
         <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7V2z"/>
       </svg>`;
 
-    const controlsList = document.getElementById('controls-list');
-    const mobileControlsList = document.getElementById('mobile-controls-list');
+    const overlayControlsList = document.getElementById('overlay-controls-list');
 
     if (selected.controls && selected.controls.length > 0) {
       selected.controls.forEach(item => {
         const keyHtml = item.type === 'dpad'
           ? `${DPAD_ICON_SVG} <span>/ ↑↓←→</span>`
           : item.btn;
-        const html = `<span class="key-badge">${keyHtml}</span><span class="key-desc">${item.desc}</span>`;
-
-        const li1 = document.createElement('li');
-        li1.innerHTML = html;
-        controlsList.appendChild(li1);
-
-        const li2 = document.createElement('li');
-        li2.innerHTML = html;
-        mobileControlsList.appendChild(li2);
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="key-badge">${keyHtml}</span><span class="key-desc">${item.desc}</span>`;
+        overlayControlsList.appendChild(li);
       });
     } else {
-      document.getElementById('controls-card').style.display = 'none';
       document.getElementById('help-btn').style.display = 'none';
     }
 
-    // 설정 & 키 설명 오버레이 제어
     const settingsBtn = document.getElementById('settings-btn');
     const settingsOverlay = document.getElementById('settings-overlay');
     const helpBtn = document.getElementById('help-btn');
@@ -847,7 +791,6 @@
       else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
     });
 
-    // EmulatorJS 설정 (모바일은 터치로 안정 실행, PC는 자동 실행)
     window.EJS_player = '#game';
     window.EJS_core = 'gba';
     window.EJS_gameUrl = selected.rom;
@@ -864,7 +807,6 @@
       }
     }
 
-    // 1) 슬라이드·대각선 지원 십자키 (D-PAD)
     const dpadZone = document.getElementById('dpad-zone');
     const dpadEls = {
       4: dpadZone.querySelector('[data-dpad="4"]'),
@@ -886,12 +828,11 @@
 
       const next = { 4: false, 5: false, 6: false, 7: false };
       if (dist > deadzone) {
-        const angle = Math.atan2(dy, dx) * (180 / Math.PI); // -180 ~ 180
-        // 8방향(대각선 포함) 판정
-        if (angle > -157.5 && angle < -22.5) next[4] = true;  // UP
-        if (angle > 22.5 && angle < 157.5) next[5] = true;    // DOWN
-        if (angle > 112.5 || angle < -112.5) next[6] = true;  // LEFT
-        if (angle > -67.5 && angle < 67.5) next[7] = true;    // RIGHT
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        if (angle > -157.5 && angle < -22.5) next[4] = true;
+        if (angle > 22.5 && angle < 157.5) next[5] = true;
+        if (angle > 112.5 || angle < -112.5) next[6] = true;
+        if (angle > -67.5 && angle < 67.5) next[7] = true;
       }
 
       [4, 5, 6, 7].forEach(idx => {
@@ -939,7 +880,6 @@
       if (e.pointerId === dpadPointerId) releaseDpad();
     });
 
-    // 2) 일반 버튼 (A, B, L, R, SELECT, START) — 멀티터치 지원
     document.querySelectorAll('[data-btn]').forEach(btn => {
       const idx = btn.dataset.btn;
       const activePointers = new Set();
@@ -965,7 +905,6 @@
       btn.addEventListener('pointercancel', release);
     });
 
-    // 3) PC 키보드 매핑
     const keyToBtn = {
       'ArrowUp': '4',
       'ArrowDown': '5',
