@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>PLAY — DR-HOO</title>
+  <meta name="description" content="DR-HOO — Play retro handheld games directly in your browser." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Open Graph / SNS 공유 카드 (DR-HOO 전용) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.dr-hoo.com/" />
+  <meta property="og:title" content="DR-HOO — GAMES AND MUSIC" />
+  <meta property="og:description" content="DR-HOO — Retro handheld games and music archive." />
+  <meta property="og:image" content="https://www.dr-hoo.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DR-HOO — GAMES AND MUSIC" />
+  <meta name="twitter:description" content="DR-HOO — Retro handheld games and music archive." />
+  <meta name="twitter:image" content="https://www.dr-hoo.com/og-image.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -44,7 +61,6 @@
       padding: max(16px, env(safe-area-inset-top, 12px)) 12px max(16px, env(safe-area-inset-bottom, 12px));
     }
 
-    /* 웹·모바일 동일한 깔끔한 단일 게임기 레이아웃 */
     .handheld {
       width: 100%;
       max-width: 410px;
@@ -97,9 +113,9 @@
       font-weight: 700;
       color: var(--navy);
       letter-spacing: 0.05em;
+      line-height: 1;
     }
 
-    /* 웹·모바일 공통 키 설명(?) 버튼 */
     .help-toggle {
       display: flex;
       width: 24px;
@@ -164,7 +180,7 @@
     .screen-frame {
       width: 100%;
       aspect-ratio: 3 / 2;
-      background: #000;
+      background: #141c26;
       border: 2px solid #2b3847;
       overflow: hidden;
       position: relative;
@@ -176,6 +192,7 @@
       height: 100%;
     }
 
+    /* EmulatorJS 기본 UI 숨김 */
     .ejs_virtualGamepad_parent,
     .ejs_virtualGamepad_button,
     .ejs_menu_bar,
@@ -189,7 +206,89 @@
       pointer-events: none !important;
     }
 
-    /* 설정 & 키 설명 오버레이 (웹·모바일 공통) */
+    /* 커스텀 카트리지 로딩/부팅 오버레이 */
+    .boot-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1b2634 0%, #131b26 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 40;
+      color: #dce6f0;
+      transition: opacity 0.22s ease;
+    }
+
+    .boot-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-brand {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #829ab3;
+    }
+
+    .boot-status {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #eef3f8;
+    }
+
+    .boot-bar {
+      width: 130px;
+      height: 6px;
+      background: #253445;
+      border: 1px solid #485b72;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      width: 40%;
+      height: 100%;
+      background: #9fb7cf;
+      animation: cartridgeSlide 1.1s ease-in-out infinite;
+    }
+
+    @keyframes cartridgeSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    .boot-start-btn {
+      display: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #eef3f8;
+      background: #33465c;
+      border: 2px solid #8ea8c3;
+      border-radius: 5px;
+      padding: 6px 20px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1f2d3d;
+    }
+
+    .boot-start-btn:hover {
+      background: #3f5670;
+    }
+
+    .boot-start-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1f2d3d;
+    }
+
+    .boot-overlay.ready .boot-bar { display: none; }
+    .boot-overlay.ready .boot-start-btn { display: inline-block; }
+
+    /* 설정 & 키 설명 오버레이 */
     .screen-overlay {
       position: absolute;
       inset: 0;
@@ -520,7 +619,6 @@
       color: var(--navy);
     }
 
-    /* ===== 모바일 전용: 상·하단 잘림 없이 화면 안에 딱 맞게 고정 ===== */
     @media (max-width: 600px) {
       html, body {
         position: fixed;
@@ -600,7 +698,7 @@
     <div class="handheld-header">
       <a href="index.html" class="back-btn">← GAMES</a>
       <div class="header-right">
-        <div class="game-title" id="title-display">LOADING...</div>
+        <h1 class="game-title" id="title-display">LOADING...</h1>
         <button class="help-toggle" id="help-btn" type="button" aria-label="Controls" title="Controls">?</button>
         <button class="settings-toggle" id="settings-btn" type="button" aria-label="Settings" title="Settings">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -613,6 +711,14 @@
     <div class="screen-bezel">
       <div class="screen-frame" id="screen-frame">
         <div id="game"></div>
+
+        <!-- LOADING CARTRIDGE... 커스텀 부팅 화면 -->
+        <div class="boot-overlay" id="boot-overlay">
+          <div class="boot-brand">DR-HOO HANDHELD</div>
+          <div class="boot-status" id="boot-status">LOADING CARTRIDGE...</div>
+          <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+          <button class="boot-start-btn" id="boot-start-btn" type="button">▶ POWER ON</button>
+        </div>
 
         <!-- 설정 오버레이 -->
         <div class="screen-overlay" id="settings-overlay">
@@ -630,7 +736,7 @@
           </div>
         </div>
 
-        <!-- 키 설명 오버레이 (웹·모바일 공통) -->
+        <!-- 키 설명 오버레이 -->
         <div class="screen-overlay" id="help-overlay">
           <div class="overlay-title">CONTROLS</div>
           <ul class="overlay-controls-list" id="overlay-controls-list"></ul>
@@ -677,8 +783,6 @@
 
   <script src="games.js"></script>
   <script>
-    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
-
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
 
@@ -695,7 +799,6 @@
       </svg>`;
 
     const overlayControlsList = document.getElementById('overlay-controls-list');
-
     if (selected.controls && selected.controls.length > 0) {
       selected.controls.forEach(item => {
         const keyHtml = item.type === 'dpad'
@@ -709,6 +812,40 @@
       document.getElementById('help-btn').style.display = 'none';
     }
 
+    // ===== 커스텀 LOADING CARTRIDGE... 부팅 오버레이 제어 =====
+    const bootOverlay = document.getElementById('boot-overlay');
+    const bootStatus = document.getElementById('boot-status');
+    const bootStartBtn = document.getElementById('boot-start-btn');
+    let gameStarted = false;
+
+    function hideBootOverlay() {
+      gameStarted = true;
+      bootOverlay.classList.add('hidden');
+    }
+
+    // EmulatorJS 시작 버튼이 준비되면 POWER ON 버튼 표시
+    const waitEjsStart = setInterval(() => {
+      const ejsBtn = document.querySelector('#game .ejs_start_button');
+      if (ejsBtn) {
+        clearInterval(waitEjsStart);
+        bootStatus.textContent = selected.title;
+        bootOverlay.classList.add('ready');
+      }
+      if (window.EJS_emulator && window.EJS_emulator.started) {
+        clearInterval(waitEjsStart);
+        hideBootOverlay();
+      }
+    }, 120);
+
+    bootStartBtn.addEventListener('click', () => {
+      bootStartBtn.blur();
+      bootOverlay.classList.remove('ready');
+      bootStatus.textContent = 'LOADING CARTRIDGE...';
+      const ejsBtn = document.querySelector('#game .ejs_start_button');
+      if (ejsBtn) ejsBtn.click();
+    });
+
+    // ===== 설정 & 키 설명 오버레이 =====
     const settingsBtn = document.getElementById('settings-btn');
     const settingsOverlay = document.getElementById('settings-overlay');
     const helpBtn = document.getElementById('help-btn');
@@ -729,6 +866,7 @@
       if (open) toggleHelp(false);
       settingsOverlay.classList.toggle('open', open);
       settingsBtn.classList.toggle('active', open);
+      settingsBtn.blur();
     }
 
     function toggleHelp(force) {
@@ -736,6 +874,7 @@
       if (open) toggleSettings(false);
       helpOverlay.classList.toggle('open', open);
       helpBtn.classList.toggle('active', open);
+      helpBtn.blur();
     }
 
     settingsBtn.addEventListener('click', () => toggleSettings());
@@ -744,6 +883,7 @@
     btnCloseHelp.addEventListener('click', () => toggleHelp(false));
 
     btnPause.addEventListener('click', () => {
+      btnPause.blur();
       if (!window.EJS_emulator) return;
       if (isPaused) {
         window.EJS_emulator.play();
@@ -757,6 +897,7 @@
     });
 
     btnRestart.addEventListener('click', () => {
+      btnRestart.blur();
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
         window.EJS_emulator.gameManager.restart();
         isPaused = false;
@@ -775,6 +916,7 @@
     });
 
     btnMute.addEventListener('click', () => {
+      btnMute.blur();
       isMuted = !isMuted;
       const v = isMuted ? 0 : 1;
       volSlider.value = v;
@@ -785,12 +927,14 @@
     });
 
     btnFull.addEventListener('click', () => {
+      btnFull.blur();
       toggleSettings(false);
       const frame = document.getElementById('screen-frame');
       if (frame.requestFullscreen) frame.requestFullscreen();
       else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
     });
 
+    // ===== EmulatorJS 설정 =====
     window.EJS_player = '#game';
     window.EJS_core = 'gba';
     window.EJS_gameUrl = selected.rom;
@@ -798,22 +942,82 @@
     window.EJS_color = '#33465c';
     window.EJS_threads = false;
     window.EJS_startOnLoaded = false;
+    window.EJS_onGameStart = () => {
+      hideBootOverlay();
+    };
 
-    function sendGbaInput(btnIndex, pressed) {
+    // ===== 통합 GBA 입력 매니저 (웹/모바일 100% 동일 작동 + 최소 입력 유지 보정) =====
+    const MIN_HOLD_MS = 55;
+    const activeSources = {};   // idx -> Set of source ids
+    const pressTimes = {};      // idx -> timestamp
+    const releaseTimers = {};   // idx -> timeout id
+
+    function sendRawGba(idx, value) {
       if (window.EJS_emulator && window.EJS_emulator.gameManager) {
         try {
-          window.EJS_emulator.gameManager.simulateInput(0, Number(btnIndex), pressed ? 1 : 0);
+          window.EJS_emulator.gameManager.simulateInput(0, Number(idx), value);
         } catch (err) {}
       }
     }
 
+    function setBtnVisual(idx, pressed) {
+      const el = document.querySelector(`[data-btn="${idx}"], [data-dpad="${idx}"]`);
+      if (el) el.classList.toggle('pressed', pressed);
+    }
+
+    function pressInput(idx, sourceId) {
+      if (!activeSources[idx]) activeSources[idx] = new Set();
+      if (releaseTimers[idx]) {
+        clearTimeout(releaseTimers[idx]);
+        releaseTimers[idx] = null;
+      }
+      const wasEmpty = activeSources[idx].size === 0;
+      activeSources[idx].add(sourceId);
+      setBtnVisual(idx, true);
+      if (wasEmpty) {
+        pressTimes[idx] = performance.now();
+        sendRawGba(idx, 1);
+      }
+    }
+
+    function releaseInput(idx, sourceId) {
+      if (!activeSources[idx]) return;
+      activeSources[idx].delete(sourceId);
+      if (activeSources[idx].size > 0) return;
+
+      const elapsed = performance.now() - (pressTimes[idx] || 0);
+      const wait = Math.max(0, MIN_HOLD_MS - elapsed);
+
+      if (wait === 0) {
+        setBtnVisual(idx, false);
+        sendRawGba(idx, 0);
+      } else {
+        releaseTimers[idx] = setTimeout(() => {
+          releaseTimers[idx] = null;
+          if (!activeSources[idx] || activeSources[idx].size === 0) {
+            setBtnVisual(idx, false);
+            sendRawGba(idx, 0);
+          }
+        }, wait);
+      }
+    }
+
+    function releaseAllInputs() {
+      Object.keys(activeSources).forEach(idx => {
+        if (releaseTimers[idx]) {
+          clearTimeout(releaseTimers[idx]);
+          releaseTimers[idx] = null;
+        }
+        activeSources[idx].clear();
+        setBtnVisual(idx, false);
+        sendRawGba(idx, 0);
+      });
+    }
+
+    window.addEventListener('blur', releaseAllInputs);
+
+    // 1) 슬라이드·대각선 지원 십자키 (D-PAD)
     const dpadZone = document.getElementById('dpad-zone');
-    const dpadEls = {
-      4: dpadZone.querySelector('[data-dpad="4"]'),
-      5: dpadZone.querySelector('[data-dpad="5"]'),
-      6: dpadZone.querySelector('[data-dpad="6"]'),
-      7: dpadZone.querySelector('[data-dpad="7"]')
-    };
     const dpadState = { 4: false, 5: false, 6: false, 7: false };
     let dpadPointerId = null;
 
@@ -838,8 +1042,8 @@
       [4, 5, 6, 7].forEach(idx => {
         if (dpadState[idx] !== next[idx]) {
           dpadState[idx] = next[idx];
-          dpadEls[idx].classList.toggle('pressed', next[idx]);
-          sendGbaInput(idx, next[idx]);
+          if (next[idx]) pressInput(String(idx), 'dpad');
+          else releaseInput(String(idx), 'dpad');
         }
       });
     }
@@ -849,8 +1053,7 @@
       [4, 5, 6, 7].forEach(idx => {
         if (dpadState[idx]) {
           dpadState[idx] = false;
-          dpadEls[idx].classList.remove('pressed');
-          sendGbaInput(idx, false);
+          releaseInput(String(idx), 'dpad');
         }
       });
     }
@@ -880,67 +1083,77 @@
       if (e.pointerId === dpadPointerId) releaseDpad();
     });
 
+    dpadZone.addEventListener('lostpointercapture', (e) => {
+      if (e.pointerId === dpadPointerId) releaseDpad();
+    });
+
+    // 2) 일반 버튼 (A, B, L, R, SELECT, START) — 마우스·멀티터치 완벽 지원
     document.querySelectorAll('[data-btn]').forEach(btn => {
       const idx = btn.dataset.btn;
-      const activePointers = new Set();
 
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        btn.blur();
         btn.setPointerCapture(e.pointerId);
-        activePointers.add(e.pointerId);
-        btn.classList.add('pressed');
-        sendGbaInput(idx, true);
+        pressInput(idx, `ptr:${e.pointerId}`);
       });
 
-      const release = (e) => {
-        e.preventDefault();
-        activePointers.delete(e.pointerId);
-        if (activePointers.size === 0) {
-          btn.classList.remove('pressed');
-          sendGbaInput(idx, false);
-        }
+      const endPtr = (e) => {
+        releaseInput(idx, `ptr:${e.pointerId}`);
       };
 
-      btn.addEventListener('pointerup', release);
-      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerup', endPtr);
+      btn.addEventListener('pointercancel', endPtr);
+      btn.addEventListener('lostpointercapture', endPtr);
     });
 
-    const keyToBtn = {
+    // 3) PC 키보드 매핑 (e.code 기반: 한/영 IME·CapsLock 무관하게 100% 작동)
+    const codeToBtn = {
       'ArrowUp': '4',
       'ArrowDown': '5',
       'ArrowLeft': '6',
       'ArrowRight': '7',
-      'z': '0', 'Z': '0',
-      'x': '8', 'X': '8',
-      'a': '10', 'A': '10',
-      's': '11', 'S': '11',
-      'Shift': '2',
-      'Enter': '3'
+      'KeyZ': '0',        // B
+      'KeyX': '8',        // A
+      'KeyA': '10',       // L
+      'KeyS': '11',       // R
+      'ShiftLeft': '2',   // SELECT
+      'ShiftRight': '2',  // SELECT
+      'Enter': '3'        // START
     };
 
     window.addEventListener('keydown', (e) => {
-      const idx = keyToBtn[e.key];
-      if (idx !== undefined && window.EJS_emulator && window.EJS_emulator.gameManager) {
+      const idx = codeToBtn[e.code];
+      if (idx === undefined) return;
+
+      // 아직 POWER ON 전이라면 Enter로 바로 부팅
+      if (!gameStarted && e.code === 'Enter' && bootOverlay.classList.contains('ready')) {
         e.preventDefault();
+        bootStartBtn.click();
+        return;
+      }
+
+      if (window.EJS_emulator && window.EJS_emulator.gameManager) {
+        e.preventDefault();
+        e.stopPropagation();
         e.stopImmediatePropagation();
         if (!e.repeat) {
-          const el = document.querySelector(`[data-btn="${idx}"], [data-dpad="${idx}"]`);
-          if (el) el.classList.add('pressed');
-          sendGbaInput(idx, true);
+          pressInput(idx, `key:${e.code}`);
         }
       }
-    }, true);
+    }, { capture: true });
 
     window.addEventListener('keyup', (e) => {
-      const idx = keyToBtn[e.key];
-      if (idx !== undefined && window.EJS_emulator && window.EJS_emulator.gameManager) {
+      const idx = codeToBtn[e.code];
+      if (idx === undefined) return;
+
+      if (window.EJS_emulator && window.EJS_emulator.gameManager) {
         e.preventDefault();
+        e.stopPropagation();
         e.stopImmediatePropagation();
-        const el = document.querySelector(`[data-btn="${idx}"], [data-dpad="${idx}"]`);
-        if (el) el.classList.remove('pressed');
-        sendGbaInput(idx, false);
+        releaseInput(idx, `key:${e.code}`);
       }
-    }, true);
+    }, { capture: true });
   </script>
   <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
